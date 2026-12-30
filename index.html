@@ -3,254 +3,304 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f3a'/%3E%3Crect x='7' y='16' width='5' height='10' fill='%2322c55e'/%3E%3Crect x='14' y='11' width='5' height='15' fill='%2322c55e'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23f59e0b'/%3E%3C/svg%3E">
-<title>Night Desk — vet emergency calls and referrals</title>
+<title>Night Desk — a 24-hour vet hospital answered at 2am</title>
+<meta name="description" content="A 24-hour vet hospital's night line: the call answered, triaged and written up, with every referral tracked to its discharge letter.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M8 19v-3a8 8 0 0 1 16 0v3' stroke='%2314B8A6' stroke-width='2.4' fill='none'/%3E%3Crect x='6' y='18' width='5' height='8' rx='2.5' fill='%2314B8A6'/%3E%3Crect x='21' y='18' width='5' height='8' rx='2.5' fill='%2314B8A6'/%3E%3C/svg%3E">
 <style>
-  :root{
-    --navy:#0b1f3a; --navy-2:#132c4f; --ink:#0f172a; --muted:#5b6b82; --line:#dde3ec;
-    --page:#f4f6fa; --card:#ffffff; --accent:#1d4ed8; --accent-soft:#e8eefc;
-    --good:#15803d; --good-soft:#e7f5ec; --bad:#b42318; --bad-soft:#fdecea; --warn:#a15c07; --warn-soft:#fdf3e3;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  h1,h2,h3,h4{margin:0;font-weight:650;letter-spacing:-.01em}
-  a{color:var(--accent)}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
-  header.top{background:var(--navy);color:#fff;padding:26px 0 22px}
-  .top-inner{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-  .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb4d4;margin-bottom:8px}
-  header.top h1{font-size:27px;line-height:1.2;color:#fff}
-  header.top .sub{color:#c2d1e6;font-size:14px;margin-top:6px;max-width:640px}
-  .top-badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
-  .badge.demo{background:#fbbf24;color:#3b2a00}
-  .badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-  .asat{color:#c2d1e6;font-size:12px;text-align:right}
-  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 0}
-  button{font:inherit;cursor:pointer}
-  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-weight:600;font-size:14px}
-  .btn:hover{border-color:#b9c4d6}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .btn.primary:hover{background:#1b45c0}
-  .btn.ghost{background:transparent;color:var(--navy);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
-  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
-  .kpi .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
-  .kpi .v{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
-  .kpi .n{font-size:12px;color:var(--muted);margin-top:3px}
-  .kpi.alert .v{color:var(--bad)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
-  .card h2{font-size:17px;margin-bottom:4px}
-  .card .lead{color:var(--muted);font-size:13.5px;margin-bottom:16px}
-  .chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
-  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--navy);max-width:100%;text-align:left}
-  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-  .answer{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .answer-head{padding:16px 18px;background:#f8fafd;border-bottom:1px solid var(--line)}
-  .answer-head .q{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
-  .answer-head .h{font-size:19px;font-weight:700;margin-top:7px;line-height:1.35;letter-spacing:-.01em}
-  .answer-body{padding:18px}
-  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-  .tile{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff}
-  .tile .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
-  .tile .v{font-size:19px;font-weight:700;margin-top:5px}
-  .tile.bad .v{color:var(--bad)} .tile.good .v{color:var(--good)}
-  .tile .n{font-size:12px;color:var(--muted);margin-top:2px}
-  .note{border-radius:10px;padding:12px 14px;font-size:13.5px;margin-top:14px}
-  .note.guard{background:var(--warn-soft);border:1px solid #f2ddb8;color:#5c3a05}
-  .note.action{background:var(--accent-soft);border:1px solid #cddbf8;color:#12306e}
-  .note b{font-weight:700}
-  .note .lbl{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin-bottom:4px;opacity:.85}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:#fafbfd}
-  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  tr:last-child td{border-bottom:none}
-  .neg{color:var(--bad);font-weight:650}
-  .pos{color:var(--good);font-weight:650}
-  .muted{color:var(--muted)}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .chart{width:100%;min-width:560px;height:auto;display:block}
-  .chart-hint{display:none;font-size:12px;color:var(--muted);margin-top:6px}
-  @media (max-width:760px){ .chart-hint{display:block} }
-  #chartSuburb,#chartChannel,#ansChart{overflow-x:auto;overflow-y:hidden}
-  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
-  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
-  .upload-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .field{border:1px dashed #b9c4d6;border-radius:10px;padding:13px;background:#fbfcfe}
-  .field label{display:block;font-weight:700;font-size:13px;margin-bottom:3px}
-  .field .cols{font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.45;margin-bottom:9px;word-break:break-word}
-  .field input[type=file]{font-size:12.5px;width:100%}
-  .field .state{font-size:12.5px;margin-top:7px}
-  .field.ok{border-color:#b7e0c4;background:#f6fdf8}
-  .field.err{border-color:#f0b8b3;background:#fdf7f7}
-  .checks{list-style:none;padding:0;margin:0;display:grid;gap:9px}
-  .checks li{display:flex;gap:10px;font-size:13.5px;align-items:flex-start}
-  .checks .tick{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px}
-  .tick.ok{background:var(--good-soft);color:var(--good)}
-  .tick.flag{background:var(--warn-soft);color:var(--warn)}
-  .tick.bad{background:var(--bad-soft);color:var(--bad)}
-  footer.foot{margin-top:26px;color:var(--muted);font-size:12.5px;line-height:1.65}
-  footer.foot h3{font-size:13px;color:var(--ink);margin:18px 0 6px}
-  footer.foot ul{margin:6px 0 0;padding-left:18px}
-  .hidden{display:none !important}
-  .scroll{overflow-x:auto}
-  @media (max-width:1000px){
-    .kpis{grid-template-columns:repeat(3,1fr)}
-    .tiles{grid-template-columns:repeat(2,1fr)}
-    .two,.upload-grid{grid-template-columns:1fr}
-  }
-  @media (max-width:620px){
-    header.top h1{font-size:22px}
-    .kpis{grid-template-columns:repeat(2,1fr)}
-    .tiles{grid-template-columns:1fr}
-    .top-badges{align-items:flex-start}
-    .asat{text-align:left}
-  }
+:root{
+  --slate:#0F172A; --slate-2:#16233B; --slate-3:#1E2E4A;
+  --teal:#14B8A6; --teal-soft:#E6FFFB; --teal-line:#99F6E4;
+  --ink:#111827; --muted:#6B7280; --line:#E5E7EB; --page:#F7F8FA; --white:#fff;
+  --red:#DC2626; --red-soft:#FEE2E2; --amber:#D97706; --amber-soft:#FEF3C7;
+  --green:#059669; --green-soft:#D1FAE5; --violet:#7C3AED; --violet-soft:#EDE9FE;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:650;letter-spacing:-.015em}
+button{font:inherit;cursor:pointer}
+.hidden{display:none !important}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
 
-  .search{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-  .search input{flex:1;min-width:260px;font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);border-radius:8px}
-  .hit{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:12px;background:#fff}
-  .hit .cite{font-size:12.5px;color:#6b5a2a;background:#fdf6e3;border:1px solid #efe0b8;display:inline-block;padding:2px 8px;border-radius:6px;font-weight:650;margin-bottom:8px}
-  .hit .txt{font-size:14.5px;line-height:1.55;color:#1b2733}
-  .hit .meta{font-size:12.5px;color:var(--muted);margin-top:8px}
-  .refuse{border:1px solid #f0c9c9;background:#fdf2f2;border-radius:10px;padding:14px 16px;margin-top:12px;font-size:14.5px;color:#7a2020}
+/* top bar */
+.topbar{background:var(--slate);color:#fff;position:sticky;top:0;z-index:50}
+.topbar-in{max-width:1320px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center}
+.brand .name{font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.brand .sub{font-size:11.5px;color:#94A3B8;line-height:1.2}
+.tabs{display:flex;gap:3px;background:#0B1322;padding:4px;border-radius:11px}
+.tab{border:0;background:transparent;color:#9FB0C6;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--slate-3);color:#fff}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.demo{background:#FEF3C7;color:#78350F;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px}
+.asat{font-size:12px;color:#94A3B8}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:9px;font-weight:600;font-size:13.5px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#04211E}
+.btn.small{padding:5px 10px;font-size:12.5px}
+.btn.dark{background:var(--slate-3);border-color:#2B3F60;color:#fff}
 
-  .triage label{display:block;font-weight:650;font-size:13px;color:#3c4a60;margin-bottom:6px}
-  .triage textarea{width:100%;max-width:720px;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;resize:vertical}
-  .triage .btn{margin-top:10px}
-  .triage-out{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-  .triage-out .t{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
-  .triage-out .t .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .triage-out .t .v{font-size:16px;font-weight:700;margin-top:4px}
-  .triage-out .t .n{font-size:12.5px;color:var(--muted);margin-top:3px}
-  .triage-out .t.hand{background:#fff7e6;border-color:#f2d08a}
+/* voice desk */
+.voice{background:var(--slate);color:#E2E8F0;min-height:calc(100vh - 60px);padding:22px 0 50px}
+.voice-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+.panel{background:var(--slate-2);border:1px solid #22314E;border-radius:16px;padding:18px}
+.panel h2{font-size:17px;color:#fff}
+.panel .lead{color:#93A4BC;font-size:13px;margin:4px 0 14px}
+.callbtn{display:flex;align-items:center;gap:12px;background:var(--teal);color:#04211E;border:0;border-radius:14px;padding:14px 18px;font-weight:700;font-size:15px;width:100%;justify-content:center}
+.callbtn.stop{background:#F87171;color:#3B0A0A}
+.callbtn small{display:block;font-weight:600;font-size:11.5px;opacity:.8}
+.wave{display:flex;align-items:flex-end;gap:3px;height:64px;margin:16px 0 6px;padding:0 2px}
+.wave i{flex:1;background:var(--teal);border-radius:2px;opacity:.35;height:4px;transition:height .12s linear,opacity .2s}
+.wave.live i{opacity:.9}
+.wavestate{font-size:12px;color:#93A4BC;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.pill.red{background:var(--red-soft);color:#991B1B}
+.pill.amber{background:var(--amber-soft);color:#92400E}
+.pill.green{background:var(--green-soft);color:#065F46}
+.pill.grey{background:#E5E7EB;color:#374151}
+.pill.teal{background:var(--teal-soft);color:#0F766E}
+.transcript{border:1px solid #22314E;border-radius:12px;background:#0B1322;padding:14px;height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.tline{max-width:88%;padding:9px 12px;border-radius:11px;font-size:13.4px;line-height:1.45}
+.tline .who{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;opacity:.7;margin-bottom:2px}
+.tline.caller{background:#1B2B47;color:#DCE6F5;border-top-left-radius:3px}
+.tline.desk{background:#0E3B39;color:#CCFBF1;margin-left:auto;border-top-right-radius:3px}
+.tline.sys{background:#241F3D;color:#DDD6FE;font-size:12.3px;align-self:center;max-width:100%}
+.typed{display:flex;gap:8px;margin-top:12px}
+.typed input{flex:1;border:1px solid #2B3F60;background:#0B1322;color:#E2E8F0;border-radius:10px;padding:10px 12px;font:inherit;font-size:13.5px;min-width:0}
+.typed input::placeholder{color:#64748B}
+.typed .btn{background:var(--slate-3);border-color:#2B3F60;color:#fff}
+.guard{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:13px}
+.guard li{display:flex;gap:9px;align-items:flex-start;color:#CBD5E1}
+.guard .tick{flex:0 0 18px;height:18px;border-radius:5px;background:#0E3B39;color:var(--teal);display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px}
+.guard li.warn .tick{background:#3B2A08;color:#FBBF24}
+.did{display:grid;gap:9px;margin-top:12px}
+.did .row{display:flex;justify-content:space-between;gap:10px;font-size:13.4px;border-bottom:1px solid #22314E;padding-bottom:8px}
+.did .row:last-child{border-bottom:0}
+.did .k{color:#93A4BC}
+.did .v{font-weight:650;color:#fff;text-align:right}
+.limit{border:1px solid #4B3A12;background:#2A2110;color:#FCD34D;border-radius:11px;padding:11px 13px;font-size:12.5px;line-height:1.5;margin-top:14px}
+.limit b{color:#FDE68A}
+
+/* board */
+.board-head{padding:18px 0 6px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.board-head h1{font-size:21px}
+.board-head .sub{font-size:13px;color:var(--muted)}
+.board-head .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:12px 0 40px;align-items:start}
+.col{background:#F1F3F6;border-radius:14px;padding:10px;min-height:220px;border:1px solid #E7E9EE}
+.col h3{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#4B5563;display:flex;justify-content:space-between;gap:8px;padding:2px 4px 10px}
+.col h3 span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:11px;color:#374151}
+.col.drop{outline:2px dashed var(--teal);background:var(--teal-soft)}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin-bottom:9px;box-shadow:0 1px 2px rgba(17,24,39,.05);cursor:pointer}
+.card:hover{border-color:#C7CBD3}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .pet{font-weight:700;font-size:13.6px}
+.card .val{font-size:12px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums}
+.card .meta{font-size:12px;color:var(--muted);margin-top:3px}
+.card .tags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.card .pill{font-size:10px;padding:2px 7px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,94vw);background:#fff;border-left:1px solid var(--line);box-shadow:-18px 0 50px rgba(17,24,39,.18);transform:translateX(102%);transition:transform .22s ease;z-index:60;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.drawer-head h2{font-size:17px}
+.drawer-head .x{margin-left:auto;border:0;background:#F3F4F6;border-radius:9px;width:32px;height:32px;font-size:16px;line-height:1}
+.drawer-body{padding:16px 18px;overflow-y:auto}
+.dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;font-size:13.2px;margin-bottom:14px}
+.dl .k{color:var(--muted)}
+.dl .v{font-weight:650;text-align:right}
+.section-h{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin:16px 0 8px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13.2px;padding:7px 0;border-bottom:1px solid #F1F2F5}
+.check input{margin-top:3px}
+.note{background:#FFFBEB;border:1px solid #FDE68A;color:#78350F;border-radius:10px;padding:10px 12px;font-size:12.6px;margin-top:12px}
+.move{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.move select{font:inherit;font-size:12.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+/* night report */
+.report{padding:20px 0 60px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 15px}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.kpi .v{font-size:23px;font-weight:750;margin-top:4px;letter-spacing:-.02em}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi.bad .v{color:var(--red)}
+.panel-l{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.panel-l h2{font-size:17px;margin-bottom:3px}
+.panel-l .lead{font-size:13px;color:var(--muted);margin-bottom:14px}
+.hours{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:120px;margin:8px 0 4px}
+.hours .h{background:#E5E7EB;border-radius:3px 3px 0 0;position:relative;min-height:2px}
+.hours .h.night{background:#0F172A}
+.hours .h.missed{background:var(--red)}
+.hourlabels{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;font-size:9.5px;color:var(--muted);text-align:center}
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.triad div{border-radius:10px;padding:10px 12px;font-size:12.8px;line-height:1.45}
+.triad .r{background:var(--teal-soft);border:1px solid var(--teal-line);color:#0F766E}
+.triad .m{background:var(--amber-soft);border:1px solid #FCD34D;color:#78350F}
+.triad .a{background:#E0F2FE;border:1px solid #BAE6FD;color:#075985}
+.triad b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:13.2px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:#FAFAFB}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.neg{color:var(--red);font-weight:650}.pos{color:var(--green);font-weight:650}.muted{color:var(--muted)}
+.scroll{overflow-x:auto}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.checks li{display:flex;gap:10px;font-size:13.2px}
+.checks .tick{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px}
+.tick.ok{background:var(--green-soft);color:var(--green)}.tick.flag{background:var(--amber-soft);color:var(--amber)}.tick.bad{background:var(--red-soft);color:var(--red)}
+.upload{border:1px dashed #C7CBD3;border-radius:12px;padding:14px;background:#FBFBFC}
+.upload label{display:block;font-weight:700;font-size:13.5px;margin-bottom:4px}
+.upload .cols{font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.5;margin-bottom:10px;word-break:break-word}
+.upload .state{font-size:12.5px;margin-top:8px}
+.qchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qchip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.8px;font-weight:600;color:#374151;text-align:left}
+.qchip[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#fff}
+.askrow{display:flex;gap:8px;margin-bottom:14px}
+.askrow input{flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:13.5px;min-width:0}
+.answer .h{font-size:18px;font-weight:700;margin:4px 0 8px;line-height:1.35}
+.answer .say{background:#FFFBEB;border:1px solid #FDE68A;color:#78350F;border-radius:10px;padding:11px 13px;font-size:13px}
+footer.foot{color:var(--muted);font-size:12.5px;line-height:1.65}
+footer.foot h3{font-size:13px;color:var(--ink);margin:16px 0 6px}
+
+@media (max-width:1100px){ .voice-grid{grid-template-columns:1fr} .kanban{grid-template-columns:repeat(2,minmax(0,1fr))} .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:720px){ .kanban{grid-template-columns:1fr} .triad{grid-template-columns:1fr} .tabs{order:3;width:100%;overflow-x:auto} }
+
 </style>
-
 </head>
 <body>
-<header class="top">
-  <div class="top-inner">
-    <div>
-      <div class="brand">NahaLabs</div>
-      <h1>Night Desk — vet emergency calls</h1>
-      <div class="sub">What happens to the calls that come in when the front desk is closed, which referrals are still waiting for X-rays, and which referring clinics never get a discharge report back. Built from the hospital's own call and referral export.</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke="#04211E" stroke-width="2.2" stroke-linecap="round"/><rect x="2.5" y="13" width="4.5" height="7" rx="2" fill="#04211E"/><rect x="17" y="13" width="4.5" height="7" rx="2" fill="#04211E"/><path d="M19 20v.5a2 2 0 0 1-2 2h-4" stroke="#04211E" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <div>
+        <div class="name">Night Desk</div>
+        <div class="sub">The phone answered at 2am, and every referral tracked to discharge</div>
+      </div>
     </div>
-    <div class="top-badges">
-      <span class="badge demo" id="dataBadge"><span class="dot"></span><span id="dataBadgeText">Demo workspace · fictional data</span></span>
-      <div class="asat" id="asAt">Records to —</div>
+    <div class="tabs" role="tablist" aria-label="Screens">
+      <button class="tab" role="tab" id="tab-voice" aria-selected="true" data-view="voice">Voice desk</button>
+      <button class="tab" role="tab" id="tab-board" aria-selected="false" data-view="board">Referral board</button>
+      <button class="tab" role="tab" id="tab-report" aria-selected="false" data-view="report">Night report</button>
+    </div>
+    <div class="top-right">
+      <span class="demo">Demo workspace &middot; fictional data</span>
+      <span class="asat" id="asat"></span>
     </div>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="toolbar">
-    <button class="btn primary" id="btnUpload">Load your own export</button>
-    <button class="btn" id="btnSample">Back to sample data</button>
-    <span class="muted" id="sourceNote" style="font-size:13px">Showing the built-in sample: one CSV export, 90 days, 240 calls, fictional.</span>
+<!-- ============ VOICE DESK ============ -->
+<section id="view-voice" class="voice">
+  <div class="wrap voice-grid">
+    <div class="panel">
+      <h2>The line, after hours</h2>
+      <div class="lead">Tap once and speak, or type what a caller would say. The desk answers, triages and writes the case up.</div>
+      <button class="callbtn" id="callBtn"><span id="callIcon">&#9742;</span><span><span id="callLabel">Test a call</span><small id="callSub">Uses this device's microphone, or type below</small></span></button>
+      <div class="wave" id="wave"></div>
+      <div class="wavestate"><span id="waveState">Idle</span><span id="waveTime"></span></div>
+      <div class="pills" id="triagePills"><span class="pill grey">No call in progress</span></div>
+      <div class="transcript" id="transcript"></div>
+      <div class="typed">
+        <input id="callerText" placeholder="Type what the caller says, for example: my dog ate rat poison and he is shaking" aria-label="What the caller says">
+        <button class="btn" id="callerSend">Say it</button>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>What the desk did</h2>
+        <div class="lead">Every line here is written from the call, not typed in by hand.</div>
+        <div class="did" id="did"></div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h2>Clinical guardrail log</h2>
+        <div class="lead">The rules that stop the desk from ever practising medicine.</div>
+        <ul class="guard" id="guard"></ul>
+        <div class="limit" id="limitNote"></div>
+      </div>
+    </div>
   </div>
+</section>
 
-  <section class="kpis" id="kpis" aria-label="Headline figures"></section>
-
-  <section class="card" id="questions">
-    <h2>Four questions this workspace answers</h2>
-    <div class="lead">Every figure is calculated from the call and referral export: one row per call, with its time, urgency tag, pipeline stage and what happened to it.</div>
-    <div class="chips" id="chips" role="group" aria-label="Questions"></div>
-    <div class="answer">
-      <div class="answer-head">
-        <div class="q" id="ansQ">Question</div>
-        <div class="h" id="ansHead">—</div>
+<!-- ============ BOARD ============ -->
+<section id="view-board" class="hidden">
+  <div class="wrap">
+    <div class="board-head">
+      <div>
+        <h1>Referrals and night cases</h1>
+        <div class="sub">Every case from the first ring to the discharge letter. Click a card to open it.</div>
       </div>
-      <div class="answer-body">
-        <div class="tiles" id="ansTiles"></div>
-        <div id="ansChart"></div>
-        <div class="chart-hint">Scroll the chart sideways to see the value labels.</div>
-        <div class="note guard" id="ansGuard"></div>
-        <div class="note action" id="ansAction"></div>
+      <div class="right">
+        <span class="pill grey" id="boardCount"></span>
+        <button class="btn small" id="resetBoard">Back to the sample cases</button>
       </div>
     </div>
-  </section>
+    <div class="kanban" id="kanban"></div>
+  </div>
+</section>
 
-  <section class="card">
-    <h2>When the phone rings and nobody answers</h2>
-    <div class="lead">Unanswered calls by the hour of the day. The night hours are the ones the front desk cannot cover.</div>
-    <div id="chartHours"></div>
-    <div class="chart-hint">Scroll the chart sideways to see the labels.</div>
-    <div class="note guard" id="hourNote"></div>
-  </section>
-
-  <section class="card">
-    <h2>Referring clinics</h2>
-    <div class="lead">Who sends the work, how much of it is emergency, and how often a discharge report actually goes back to them.</div>
-    <div class="scroll"><table id="tblClinics"></table></div>
-  </section>
-
-  <section class="card">
-    <h2>Referrals still waiting for X-rays</h2>
-    <div class="lead">Oldest first. These are cases the referring vet handed over and the hospital has not moved forward.</div>
-    <div class="scroll"><table id="tblPending"></table></div>
-  </section>
-
-  <section class="card">
-    <h2>What the voice desk would do with a call</h2>
-    <div class="lead">The triage rules the voice agent runs, here in the browser. Type what a caller says and see the urgency it would assign, whether it escalates to the ICU desk, and where it refuses to answer and hands over to a vet instead.</div>
-    <div class="triage">
-      <label for="in-msg">What the caller says</label>
-      <textarea id="in-msg" rows="3">Good evening, my dog ate rat poison about an hour ago and he is shaking. Are you open tonight?</textarea>
-      <button class="btn primary" id="btnTriage" type="button">Triage this call</button>
-      <div class="triage-out" id="triageOut"></div>
+<!-- ============ NIGHT REPORT ============ -->
+<section id="view-report" class="hidden">
+  <div class="wrap report">
+    <div class="kpis" id="kpis"></div>
+    <div class="panel-l">
+      <h2>When the phone rings and nobody answers</h2>
+      <div class="lead">Calls the export marks as not answered, by the hour they came in. Red is an unanswered call; the hours from 19:00 to 07:00 are the ones the front desk cannot cover.</div>
+      <div class="hours" id="hours"></div>
+      <div class="hourlabels" id="hourlabels"></div>
+      <div class="triad" id="hourTriad"></div>
     </div>
-    <div class="note guard" id="triageNote"></div>
-  </section>
-
-  <section class="card">
-    <h2>Data checks</h2>
-    <div class="lead">What the export does and does not support. These checks run on every load, including your own file.</div>
-    <ul class="checks" id="checks"></ul>
-  </section>
-
-  <section class="card hidden" id="uploadCard">
-    <h2>Load your own export</h2>
-    <div class="lead">One CSV, same columns as the sample. Nothing leaves this browser: the file is read here and never uploaded anywhere.</div>
-    <div class="upload-grid">
-      <div class="field" id="f-calls">
+    <div class="panel-l">
+      <h2>Ask the call export</h2>
+      <div class="qchips" id="qchips"></div>
+      <div class="askrow"><input id="askInput" placeholder="Ask in your own words, for example: which referrals are still waiting for X-rays?" aria-label="Ask the export a question"><button class="btn primary" id="askBtn">Ask</button></div>
+      <div class="answer" id="qanswer"></div>
+    </div>
+    <div class="panel-l">
+      <h2>Referring clinics</h2>
+      <div class="lead">Who sends the work, how much of it is emergency, and who never gets a discharge report back.</div>
+      <div class="scroll"><table id="clinicTable"></table></div>
+    </div>
+    <div class="panel-l">
+      <h2>Referrals still waiting for X-rays</h2>
+      <div class="lead">Oldest first. The referring vet handed over and the hospital has not moved it forward.</div>
+      <div class="scroll"><table id="pendingTable"></table></div>
+    </div>
+    <div class="panel-l">
+      <h2>Data checks</h2>
+      <div class="lead">What the export does and does not support. These run on every load, including your own file.</div>
+      <ul class="checks" id="checks"></ul>
+    </div>
+    <div class="panel-l">
+      <h2>Load your own export</h2>
+      <div class="lead">One CSV, same columns as the sample. Read in this browser; never uploaded.</div>
+      <div class="upload" id="uploadBox">
         <label for="in-calls">calls.csv</label>
         <div class="cols">call_id, received_at, channel, caller_type, urgency, species, red_flag, pet_name, owner_phone, referring_clinic, pipeline_stage, answered, abandoned, wait_seconds, vet_alerted_at, estimated_case_value_zar</div>
         <input type="file" id="in-calls" accept=".csv,text/csv">
-        <div class="state muted">Not loaded — using sample</div>
+        <div class="state" id="uploadState">Not loaded &mdash; using the sample</div>
+        <button class="btn small" id="useSample" style="margin-top:10px">Back to sample data</button>
       </div>
     </div>
-    <div class="note action" style="margin-top:16px">
-      <span class="lbl">How it reads your file</span>
-      Column names are matched loosely: spaces, capitals and underscores do not matter, and a few common aliases are accepted. A file missing a required column is rejected with the column named, rather than half-read. Times may be written 2026-11-04 22:30 or 04/11/2026 22:30.
-    </div>
-  </section>
+    <footer class="foot">
+      <h3>What this page is, and what it is not</h3>
+      <ul style="padding-left:18px">
+        <li>The voice desk here runs the triage rules in this browser and can speak its replies with the device voice. The line that answers a real phone needs a server, a phone number and a speech model; that cannot run on static hosting and this page does not pretend to be it.</li>
+        <li>The referral board and the night report read the hospital's own call and referral export. The board starts from that export; cases you move in it stay in this browser.</li>
+        <li>The sample is fictional: 240 calls over 90 days for a 24-hour Gauteng veterinary hospital, eight referring clinics. Names and amounts are invented to be realistic and are labelled as such at the top of the page.</li>
+        <li>The answer time quoted to a hospital must be measured on a real mobile call. Nothing on this page is that measurement.</li>
+      </ul>
+    </footer>
+  </div>
+</section>
 
-  <footer class="foot">
-    <h3>How the numbers are calculated</h3>
-    <ul>
-      <li>After hours is a call received between 19:00 and 07:00, read from the call time in the export. It is a clock rule, not a shift roster, and the hours are printed on the page so they can be argued with.</li>
-      <li>Vet alert time is the alert timestamp minus the call time. A call with no alert timestamp counts as no alert recorded, never as a fast alert.</li>
-      <li>A referral waiting for X-rays is any call whose pipeline stage says X-rays are outstanding. Age runs to the last call in the export, not to today.</li>
-      <li>An unanswered call is one the export marks as not answered. Abandoned is shown separately, because a caller who hung up is a different loss from a call that rang out.</li>
-      <li>Case value is the CRM's estimated value on the call, not an invoice. It shows what a missed call is worth, not what was billed.</li>
-      <li>Nothing on this page is estimated or generated. Where the export cannot support a figure, the page names the missing field instead of filling it in.</li>
-    </ul>
-    <h3>What this page is, and what it is not</h3>
-    <ul>
-      <li>This page is the reporting half: it reads the call and referral export and answers the four questions in the browser, with no server and no login.</li>
-      <li>The voice agent itself needs a server, a phone line and a speech model: Pipecat, SIP or Twilio, and Twenty CRM for the pipeline. None of that runs on free static hosting, and this page does not pretend to be it. The triage panel below runs the agent's actual rule set so the logic can be inspected, but the voice that answers the phone is a server process.</li>
-      <li>The sample is fictional data for a 24-hour Gauteng veterinary referral hospital: 240 calls over 90 days, eight referring clinics. Names and amounts are invented to be realistic, and labelled as such at the top of the page.</li>
-      <li>Loading your own export replaces the sample in the browser. Nothing is uploaded, stored or sent anywhere.</li>
-    </ul>
-    <div style="margin-top:16px">NahaLabs · Night Desk · built from the Pipecat + Twenty CRM veterinary build spec.</div>
-  </footer>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><div><h2 id="drawerTitle">Case</h2><div class="muted" style="font-size:12.5px" id="drawerSub"></div></div><button class="x" id="drawerClose" aria-label="Close">&times;</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
 </div>
 
 <script>
-"use strict";
-
 var SAMPLE = {
   calls: "call_id,received_at,channel,caller_type,urgency,species,red_flag,pet_name,owner_phone,referring_clinic,pipeline_stage,answered,abandoned,wait_seconds,vet_alerted_at,estimated_case_value_zar\nCALL-5100,2026-12-13 01:22,Main_Line,Pet_Owner,Referral,Rabbit,None,Patient 1,0821715927,Bryanston Veterinary Rooms,Consult_Scheduled,True,False,85,,8000\nCALL-5101,2026-12-15 03:16,Main_Line,Pet_Owner,Routine,Cat,None,Patient 2,0825010463,,Consult_Scheduled,True,False,33,,2200\nCALL-5102,2026-10-04 11:09,Main_Line,Pet_Owner,Routine,Dog,None,Patient 3,0826868388,,Discharge_Report_Sent,True,False,23,,2300\nCALL-5103,2026-12-10 06:09,Emergency_Line,Pet_Owner,Emergency,Bird,None,Patient 4,0823370546,Centurion Pet Practice,AfterHours_Emergency,False,True,,,21000\nCALL-5104,2026-12-13 06:56,Emergency_Line,Pet_Owner,Emergency,Reptile,Collapse,Patient 5,0829604122,Kempton Park Vet,Consult_Scheduled,False,True,,,14000\nCALL-5105,2026-11-24 06:23,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 6,0825311660,Kempton Park Vet,AfterHours_Emergency,True,False,11,2026-11-24 06:23,19500\nCALL-5106,2026-12-11 20:21,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 7,0826360590,,Discharge_Report_Sent,True,False,27,,1900\nCALL-5107,2026-12-28 16:35,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 8,0822983628,,Consult_Scheduled,True,False,70,,1000\nCALL-5108,2026-12-01 21:00,Emergency_Line,Pet_Owner,Emergency,Dog,Toxin ingestion,Patient 9,0824832817,Kempton Park Vet,AfterHours_Emergency,True,False,37,2026-12-01 21:01,28000\nCALL-5109,2026-12-06 22:23,Emergency_Line,Pet_Owner,Emergency,Rabbit,Trauma,Patient 10,0826661574,Rosebank Pet Health,AfterHours_Emergency,True,False,8,2026-12-06 22:24,33000\nCALL-5110,2026-10-30 00:32,Emergency_Line,Pet_Owner,Emergency,Cat,Toxin ingestion,Patient 11,0822186145,Sandton Vet Clinic,AfterHours_Emergency,False,True,,,44000\nCALL-5111,2026-12-21 21:15,Emergency_Line,Pet_Owner,Emergency,Bird,Toxin ingestion,Patient 12,0826271227,Midrand Animal Clinic,AfterHours_Emergency,True,False,48,2026-12-21 21:20,38500\nCALL-5112,2026-12-27 22:27,Emergency_Line,Pet_Owner,Emergency,Rabbit,Collapse,Patient 13,0823312536,Randburg Animal Hospital,AfterHours_Emergency,True,False,55,2026-12-27 22:29,30500\nCALL-5113,2026-12-08 02:33,Emergency_Line,Pet_Owner,Emergency,Bird,None,Patient 14,0822299876,Bryanston Veterinary Rooms,AfterHours_Emergency,False,False,,,36500\nCALL-5114,2026-10-08 01:10,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 15,0826202548,Rosebank Pet Health,AfterHours_Emergency,True,False,88,2026-10-08 01:11,18500\nCALL-5115,2026-12-02 11:31,Referral_Line,Referring_Vet,Referral,Rabbit,None,Patient 16,0824664488,Kempton Park Vet,Discharge_Report_Sent,True,False,81,,26500\nCALL-5116,2026-11-27 07:50,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 17,0822183878,,Consult_Scheduled,True,False,27,,1500\nCALL-5117,2026-11-08 06:54,Emergency_Line,Pet_Owner,Emergency,Reptile,Breathing difficulty,Patient 18,0821320769,Kempton Park Vet,AfterHours_Emergency,True,False,36,2026-11-08 06:58,13500\nCALL-5118,2026-10-06 19:52,Emergency_Line,Pet_Owner,Emergency,Dog,Bloat,Patient 19,0829680759,Midrand Animal Clinic,Consult_Scheduled,False,True,,,14000\nCALL-5119,2026-10-04 12:51,Main_Line,Pet_Owner,Routine,Bird,None,Patient 20,0821050152,,Consult_Scheduled,True,False,64,,1200\nCALL-5120,2026-10-19 19:25,Emergency_Line,Pet_Owner,Emergency,Dog,None,Patient 21,0827920446,Fourways GP Vets,Consult_Scheduled,True,False,6,2026-10-19 19:26,22000\nCALL-5121,2026-11-23 03:33,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 22,0827023259,Rosebank Pet Health,Consult_Scheduled,True,False,46,2026-11-23 03:37,37000\nCALL-5122,2026-10-10 07:33,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 23,0824392614,,Discharge_Report_Sent,True,False,15,,2200\nCALL-5123,2026-12-25 06:58,Main_Line,Pet_Owner,Routine,Dog,None,Patient 24,0828671548,,Consult_Scheduled,True,False,37,,1100\nCALL-5124,2026-11-21 09:53,Main_Line,Pet_Owner,Referral,Rabbit,None,Patient 25,0826415005,Randburg Animal Hospital,Vet_Referral_Pending_Xrays,True,False,86,,8500\nCALL-5125,2026-11-27 06:51,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 26,0829390580,,Discharge_Report_Sent,True,False,71,,1500\nCALL-5126,2026-11-30 20:25,Emergency_Line,Pet_Owner,Emergency,Dog,Toxin ingestion,Patient 27,0827610129,Sandton Vet Clinic,AfterHours_Emergency,False,False,,,40000\nCALL-5127,2026-12-26 20:07,Main_Line,Pet_Owner,Routine,Bird,None,Patient 28,0827098128,,Consult_Scheduled,True,False,28,,2400\nCALL-5128,2026-12-26 09:12,Main_Line,Pet_Owner,Routine,Cat,None,Patient 29,0828310904,,Consult_Scheduled,True,False,68,,800\nCALL-5129,2026-10-14 15:45,Main_Line,Pet_Owner,Referral,Reptile,None,Patient 30,0823542564,Randburg Animal Hospital,Consult_Scheduled,True,False,78,,11500\nCALL-5130,2026-10-22 15:11,Main_Line,Pet_Owner,Referral,Reptile,None,Patient 31,0821122158,Rosebank Pet Health,Consult_Scheduled,True,False,9,,21500\nCALL-5131,2026-10-19 04:24,Emergency_Line,Pet_Owner,Emergency,Reptile,Toxin ingestion,Patient 32,0829024074,Randburg Animal Hospital,Consult_Scheduled,True,False,88,2026-10-19 04:26,26500\nCALL-5132,2026-12-14 23:06,Emergency_Line,Pet_Owner,Emergency,Rabbit,Collapse,Patient 33,0826139221,Randburg Animal Hospital,Consult_Scheduled,True,False,69,2026-12-14 23:08,18500\nCALL-5133,2026-11-25 13:29,Main_Line,Pet_Owner,Referral,Dog,None,Patient 34,0829725762,Fourways GP Vets,Vet_Referral_Pending_Xrays,True,False,11,,20500\nCALL-5134,2026-12-22 03:11,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 35,0823352001,Midrand Animal Clinic,Consult_Scheduled,True,False,40,2026-12-22 03:13,34500\nCALL-5135,2026-12-16 06:20,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 36,0829896445,Sandton Vet Clinic,AfterHours_Emergency,True,False,84,2026-12-16 06:22,25500\nCALL-5136,2026-12-08 00:02,Emergency_Line,Pet_Owner,Emergency,Cat,None,Patient 37,0821867613,Fourways GP Vets,AfterHours_Emergency,True,False,41,2026-12-08 00:07,26000\nCALL-5137,2026-11-11 03:01,Emergency_Line,Pet_Owner,Emergency,Bird,Collapse,Patient 38,0826964328,Rosebank Pet Health,AfterHours_Emergency,True,False,7,2026-11-11 03:02,40000\nCALL-5138,2026-10-02 17:38,Main_Line,Pet_Owner,Routine,Dog,None,Patient 39,0827857603,,Consult_Scheduled,True,False,52,,1300\nCALL-5139,2026-11-02 20:48,Emergency_Line,Pet_Owner,Emergency,Reptile,Trauma,Patient 40,0826319793,Fourways GP Vets,AfterHours_Emergency,True,False,7,2026-11-02 20:53,22000\nCALL-5140,2026-11-12 15:22,Main_Line,Pet_Owner,Referral,Reptile,None,Patient 41,0824989532,Rosebank Pet Health,Consult_Scheduled,True,False,31,,13000\nCALL-5141,2026-10-17 04:14,Emergency_Line,Pet_Owner,Emergency,Dog,Trauma,Patient 42,0825924485,Centurion Pet Practice,Consult_Scheduled,True,False,70,2026-10-17 04:16,20500\nCALL-5142,2026-10-19 06:46,Emergency_Line,Pet_Owner,Emergency,Dog,Collapse,Patient 43,0826698346,Centurion Pet Practice,AfterHours_Emergency,True,False,6,2026-10-19 06:51,27000\nCALL-5143,2026-12-15 16:38,Referral_Line,Referring_Vet,Referral,Rabbit,None,Patient 44,0825914817,Fourways GP Vets,Vet_Referral_Pending_Xrays,True,False,78,,21500\nCALL-5144,2026-12-26 21:04,Emergency_Line,Pet_Owner,Emergency,Bird,Toxin ingestion,Patient 45,0825540943,Sandton Vet Clinic,Consult_Scheduled,True,False,76,2026-12-26 21:10,42000\nCALL-5145,2026-10-28 02:41,Referral_Line,Referring_Vet,Referral,Dog,None,Patient 46,0823553355,Sandton Vet Clinic,Vet_Referral_Pending_Xrays,True,False,57,,29000\nCALL-5146,2026-12-25 04:05,Emergency_Line,Pet_Owner,Emergency,Reptile,Collapse,Patient 47,0824543708,Randburg Animal Hospital,AfterHours_Emergency,True,False,22,2026-12-25 04:06,20000\nCALL-5147,2026-12-22 06:27,Emergency_Line,Pet_Owner,Emergency,Reptile,Trauma,Patient 48,0829334327,Rosebank Pet Health,AfterHours_Emergency,True,False,28,2026-12-22 06:28,20500\nCALL-5148,2026-10-27 04:06,Emergency_Line,Pet_Owner,Emergency,Bird,Bloat,Patient 49,0821030837,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,20,2026-10-27 04:11,34000\nCALL-5149,2026-12-03 08:45,Emergency_Line,Pet_Owner,Emergency,Dog,Collapse,Patient 50,0821000643,Rosebank Pet Health,AfterHours_Emergency,True,False,30,2026-12-03 08:46,10500\nCALL-5150,2026-11-23 22:18,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 51,0827245424,,Consult_Scheduled,True,False,17,,700\nCALL-5151,2026-10-30 01:52,Main_Line,Pet_Owner,Routine,Bird,None,Patient 52,0828485311,,Discharge_Report_Sent,True,False,32,,700\nCALL-5152,2026-12-16 07:10,Main_Line,Pet_Owner,Referral,Dog,None,Patient 53,0826063646,Bryanston Veterinary Rooms,Discharge_Report_Sent,True,False,58,,21000\nCALL-5153,2026-12-26 01:03,Emergency_Line,Pet_Owner,Emergency,Dog,Trauma,Patient 54,0828592080,Centurion Pet Practice,AfterHours_Emergency,True,False,22,2026-12-26 01:03,29500\nCALL-5154,2026-12-25 10:22,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 55,0821278610,,Discharge_Report_Sent,True,False,30,,1800\nCALL-5155,2026-10-31 11:48,Main_Line,Pet_Owner,Routine,Dog,None,Patient 56,0829280698,,Discharge_Report_Sent,True,False,42,,1800\nCALL-5156,2026-10-15 14:25,Main_Line,Pet_Owner,Referral,Dog,None,Patient 57,0822562360,Rosebank Pet Health,Consult_Scheduled,True,False,90,,15000\nCALL-5157,2026-12-22 03:08,Emergency_Line,Pet_Owner,Emergency,Reptile,Trauma,Patient 58,0825041932,Centurion Pet Practice,AfterHours_Emergency,True,False,14,2026-12-22 03:13,17500\nCALL-5158,2026-12-24 00:04,Referral_Line,Referring_Vet,Referral,Rabbit,None,Patient 59,0826532355,Rosebank Pet Health,Vet_Referral_Pending_Xrays,True,False,91,,9000\nCALL-5159,2026-12-05 18:19,Referral_Line,Referring_Vet,Referral,Reptile,None,Patient 60,0821461538,Bryanston Veterinary Rooms,Vet_Referral_Pending_Xrays,True,False,74,,17500\nCALL-5160,2026-11-24 01:28,Emergency_Line,Pet_Owner,Emergency,Reptile,Bloat,Patient 61,0823659085,Rosebank Pet Health,Consult_Scheduled,True,False,20,2026-11-24 01:32,26000\nCALL-5161,2026-11-13 05:42,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 62,0828800557,Centurion Pet Practice,AfterHours_Emergency,True,False,11,2026-11-13 05:44,9500\nCALL-5162,2026-11-30 17:45,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 63,0825827457,,Discharge_Report_Sent,False,True,,,1300\nCALL-5163,2026-12-28 18:56,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 64,0826555324,,Consult_Scheduled,True,False,57,,1900\nCALL-5164,2026-12-01 00:40,Emergency_Line,Pet_Owner,Emergency,Rabbit,Bloat,Patient 65,0822641894,Kempton Park Vet,AfterHours_Emergency,True,False,51,2026-12-01 00:44,14000\nCALL-5165,2026-11-10 23:38,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 66,0827582496,Rosebank Pet Health,AfterHours_Emergency,True,False,78,2026-11-10 23:39,36000\nCALL-5166,2026-11-16 07:37,Emergency_Line,Pet_Owner,Emergency,Cat,Trauma,Patient 67,0828246541,Rosebank Pet Health,AfterHours_Emergency,False,True,,,36000\nCALL-5167,2026-10-28 07:37,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 68,0821178379,,Discharge_Report_Sent,True,False,81,,600\nCALL-5168,2026-10-24 07:43,Main_Line,Pet_Owner,Routine,Cat,None,Patient 69,0827895722,,Consult_Scheduled,True,False,12,,1700\nCALL-5169,2026-11-09 17:08,Main_Line,Pet_Owner,Routine,Bird,None,Patient 70,0824435677,,Consult_Scheduled,True,False,18,,900\nCALL-5170,2026-11-07 06:46,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 71,0824133968,Sandton Vet Clinic,Consult_Scheduled,True,False,23,2026-11-07 06:50,43500\nCALL-5171,2026-11-09 16:32,Main_Line,Pet_Owner,Routine,Dog,None,Patient 72,0828266454,,Discharge_Report_Sent,True,False,63,,1100\nCALL-5172,2026-10-05 17:45,Main_Line,Pet_Owner,Referral,Reptile,None,Patient 73,0821907544,Kempton Park Vet,Vet_Referral_Pending_Xrays,True,False,25,,28000\nCALL-5173,2026-10-01 12:58,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 74,0826654420,,Discharge_Report_Sent,True,False,17,,1200\nCALL-5174,2026-10-20 10:31,Referral_Line,Referring_Vet,Referral,Cat,None,Patient 75,0824259637,Fourways GP Vets,Vet_Referral_Pending_Xrays,True,False,44,,8500\nCALL-5175,2026-12-09 12:29,Referral_Line,Referring_Vet,Referral,Reptile,None,Patient 76,0823940023,Rosebank Pet Health,Consult_Scheduled,True,False,31,,20000\nCALL-5176,2026-10-29 11:55,Referral_Line,Referring_Vet,Referral,Rabbit,None,Patient 77,0822959073,Midrand Animal Clinic,Vet_Referral_Pending_Xrays,True,False,45,,19500\nCALL-5177,2026-12-02 08:48,Emergency_Line,Pet_Owner,Emergency,Rabbit,Toxin ingestion,Patient 78,0827327994,Sandton Vet Clinic,AfterHours_Emergency,True,False,42,2026-12-02 08:52,30500\nCALL-5178,2026-12-05 19:11,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 79,0822697554,Randburg Animal Hospital,AfterHours_Emergency,True,False,82,2026-12-05 19:13,39500\nCALL-5179,2026-11-05 01:35,Emergency_Line,Pet_Owner,Emergency,Cat,Trauma,Patient 80,0829041695,Randburg Animal Hospital,AfterHours_Emergency,False,True,,,25000\nCALL-5180,2026-11-23 17:34,Main_Line,Pet_Owner,Routine,Dog,None,Patient 81,0825881508,,Consult_Scheduled,True,False,34,,800\nCALL-5181,2026-12-29 02:00,Emergency_Line,Pet_Owner,Emergency,Cat,Toxin ingestion,Patient 82,0826045042,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,64,2026-12-29 02:04,34000\nCALL-5182,2026-12-09 11:57,Main_Line,Pet_Owner,Referral,Reptile,None,Patient 83,0829414070,Kempton Park Vet,Vet_Referral_Pending_Xrays,True,False,93,,9500\nCALL-5183,2026-12-01 08:11,Main_Line,Pet_Owner,Routine,Cat,None,Patient 84,0824971629,,Consult_Scheduled,True,False,32,,800\nCALL-5184,2026-11-14 03:09,Emergency_Line,Pet_Owner,Emergency,Dog,Toxin ingestion,Patient 85,0827991687,Fourways GP Vets,Consult_Scheduled,False,False,,,10500\nCALL-5185,2026-12-06 12:56,Emergency_Line,Pet_Owner,Emergency,Bird,Collapse,Patient 86,0823688530,Rosebank Pet Health,AfterHours_Emergency,True,False,44,2026-12-06 13:00,44000\nCALL-5186,2026-10-03 03:46,Main_Line,Pet_Owner,Referral,Dog,None,Patient 87,0821950876,Randburg Animal Hospital,Consult_Scheduled,False,False,,,32000\nCALL-5187,2026-11-20 20:15,Main_Line,Pet_Owner,Routine,Cat,None,Patient 88,0827846731,,Consult_Scheduled,True,False,81,,2400\nCALL-5188,2026-10-23 18:34,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 89,0821899847,Kempton Park Vet,Consult_Scheduled,True,False,51,2026-10-23 18:35,10500\nCALL-5189,2026-11-29 04:18,Emergency_Line,Pet_Owner,Emergency,Bird,Collapse,Patient 90,0828318558,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,87,2026-11-29 04:20,43500\nCALL-5190,2026-10-21 05:37,Emergency_Line,Pet_Owner,Emergency,Reptile,Collapse,Patient 91,0826928866,Rosebank Pet Health,Consult_Scheduled,True,False,85,2026-10-21 05:42,16500\nCALL-5191,2026-11-25 19:32,Emergency_Line,Pet_Owner,Emergency,Reptile,Collapse,Patient 92,0826758081,Fourways GP Vets,AfterHours_Emergency,True,False,68,2026-11-25 19:33,42000\nCALL-5192,2026-11-28 03:25,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 93,0828382392,,Consult_Scheduled,True,False,68,,1300\nCALL-5193,2026-10-27 23:00,Referral_Line,Referring_Vet,Referral,Bird,None,Patient 94,0826992575,Kempton Park Vet,Discharge_Report_Sent,True,False,82,,29000\nCALL-5194,2026-10-01 19:11,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 95,0829881663,,Consult_Scheduled,True,False,90,,2000\nCALL-5195,2026-10-30 13:25,Main_Line,Pet_Owner,Referral,Bird,None,Patient 96,0823784046,Bryanston Veterinary Rooms,Vet_Referral_Pending_Xrays,True,False,31,,30500\nCALL-5196,2026-12-21 03:49,Emergency_Line,Pet_Owner,Emergency,Dog,None,Patient 97,0822418495,Sandton Vet Clinic,AfterHours_Emergency,True,False,78,2026-12-21 03:52,46000\nCALL-5197,2026-12-29 00:59,Emergency_Line,Pet_Owner,Emergency,Dog,Breathing difficulty,Patient 98,0825848910,Randburg Animal Hospital,AfterHours_Emergency,True,False,5,2026-12-29 01:02,11000\nCALL-5198,2026-11-11 20:18,Referral_Line,Referring_Vet,Referral,Cat,None,Patient 99,0825689545,Fourways GP Vets,Vet_Referral_Pending_Xrays,True,False,90,,17500\nCALL-5199,2026-11-15 05:16,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 100,0827961719,Fourways GP Vets,AfterHours_Emergency,False,True,,,41000\nCALL-5200,2026-11-22 14:05,Main_Line,Pet_Owner,Referral,Cat,None,Patient 101,0822461984,Centurion Pet Practice,Vet_Referral_Pending_Xrays,True,False,32,,21000\nCALL-5201,2026-12-12 18:41,Emergency_Line,Pet_Owner,Emergency,Reptile,Breathing difficulty,Patient 102,0828771006,Rosebank Pet Health,Consult_Scheduled,True,False,91,2026-12-12 18:43,33000\nCALL-5202,2026-12-14 13:40,Referral_Line,Referring_Vet,Referral,Cat,None,Patient 103,0826782208,Fourways GP Vets,Vet_Referral_Pending_Xrays,True,False,69,,17000\nCALL-5203,2026-10-30 00:56,Main_Line,Pet_Owner,Routine,Dog,None,Patient 104,0828092960,,Discharge_Report_Sent,True,False,65,,1100\nCALL-5204,2026-11-22 13:09,Main_Line,Pet_Owner,Referral,Dog,None,Patient 105,0825100677,Sandton Vet Clinic,Consult_Scheduled,True,False,91,,16000\nCALL-5205,2026-11-27 03:40,Emergency_Line,Pet_Owner,Emergency,Rabbit,Collapse,Patient 106,0823785657,Bryanston Veterinary Rooms,Consult_Scheduled,True,False,83,2026-11-27 03:41,45500\nCALL-5206,2026-11-25 05:35,Emergency_Line,Pet_Owner,Emergency,Cat,Trauma,Patient 107,0822704374,Kempton Park Vet,Consult_Scheduled,True,False,11,2026-11-25 05:35,23000\nCALL-5207,2026-11-13 09:25,Referral_Line,Referring_Vet,Referral,Cat,None,Patient 108,0822381932,Rosebank Pet Health,Vet_Referral_Pending_Xrays,True,False,10,,28500\nCALL-5208,2026-11-17 23:58,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 109,0821480958,,Discharge_Report_Sent,True,False,15,,700\nCALL-5209,2026-12-18 11:29,Referral_Line,Referring_Vet,Referral,Dog,None,Patient 110,0828654255,Sandton Vet Clinic,Vet_Referral_Pending_Xrays,True,False,62,,13500\nCALL-5210,2026-10-08 13:14,Emergency_Line,Pet_Owner,Emergency,Reptile,None,Patient 111,0828809940,Randburg Animal Hospital,AfterHours_Emergency,True,False,56,2026-10-08 13:15,26000\nCALL-5211,2026-10-17 08:38,Emergency_Line,Pet_Owner,Emergency,Reptile,Collapse,Patient 112,0825563692,Rosebank Pet Health,AfterHours_Emergency,True,False,31,2026-10-17 08:43,12500\nCALL-5212,2026-11-24 08:10,Main_Line,Pet_Owner,Routine,Dog,None,Patient 113,0822110452,,Consult_Scheduled,True,False,34,,1600\nCALL-5213,2026-10-14 06:08,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 114,0825582459,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,63,2026-10-14 06:09,34000\nCALL-5214,2026-10-07 07:49,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 115,0827747419,,Discharge_Report_Sent,True,False,46,,1000\nCALL-5215,2026-11-18 15:07,Main_Line,Pet_Owner,Routine,Bird,None,Patient 116,0827188386,,Discharge_Report_Sent,False,False,,,2000\nCALL-5216,2026-12-08 20:37,Emergency_Line,Pet_Owner,Emergency,Reptile,Breathing difficulty,Patient 117,0825668647,Fourways GP Vets,Consult_Scheduled,True,False,40,2026-12-08 20:38,45000\nCALL-5217,2026-11-27 23:27,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 118,0829228736,Rosebank Pet Health,AfterHours_Emergency,True,False,44,2026-11-27 23:30,29500\nCALL-5218,2026-12-12 16:15,Main_Line,Pet_Owner,Referral,Cat,None,Patient 119,0821141245,Fourways GP Vets,Consult_Scheduled,True,False,13,,20000\nCALL-5219,2026-11-23 03:47,Emergency_Line,Pet_Owner,Emergency,Rabbit,Toxin ingestion,Patient 120,0825801773,Rosebank Pet Health,AfterHours_Emergency,True,False,79,2026-11-23 03:51,25500\nCALL-5220,2026-11-18 01:48,Emergency_Line,Pet_Owner,Emergency,Rabbit,Collapse,Patient 121,0824398866,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,5,2026-11-18 01:49,30000\nCALL-5221,2026-11-27 18:31,Main_Line,Pet_Owner,Referral,Cat,None,Patient 122,0829490217,Fourways GP Vets,Vet_Referral_Pending_Xrays,True,False,36,,31500\nCALL-5222,2026-10-27 21:00,Emergency_Line,Pet_Owner,Emergency,Dog,Bloat,Patient 123,0823393794,Randburg Animal Hospital,Consult_Scheduled,True,False,21,2026-10-27 21:01,22000\nCALL-5223,2026-11-23 14:59,Referral_Line,Referring_Vet,Referral,Bird,None,Patient 124,0825743061,Sandton Vet Clinic,Consult_Scheduled,True,False,55,,22000\nCALL-5224,2026-12-23 06:57,Emergency_Line,Pet_Owner,Emergency,Rabbit,Trauma,Patient 125,0828451631,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,29,2026-12-23 06:57,24500\nCALL-5225,2026-12-27 18:48,Referral_Line,Referring_Vet,Referral,Dog,None,Patient 126,0821660574,Centurion Pet Practice,Vet_Referral_Pending_Xrays,True,False,47,,21000\nCALL-5226,2026-12-22 16:03,Main_Line,Pet_Owner,Routine,Cat,None,Patient 127,0828268007,,Discharge_Report_Sent,True,False,91,,2400\nCALL-5227,2026-12-14 10:50,Emergency_Line,Pet_Owner,Emergency,Rabbit,Bloat,Patient 128,0829759588,Fourways GP Vets,Consult_Scheduled,True,False,49,2026-12-14 10:51,14000\nCALL-5228,2026-12-01 14:45,Main_Line,Pet_Owner,Referral,Reptile,None,Patient 129,0826194656,Fourways GP Vets,Discharge_Report_Sent,True,False,83,,13000\nCALL-5229,2026-11-02 06:30,Main_Line,Pet_Owner,Routine,Bird,None,Patient 130,0826134710,,Consult_Scheduled,True,False,45,,1600\nCALL-5230,2026-11-12 06:14,Emergency_Line,Pet_Owner,Emergency,Cat,Trauma,Patient 131,0829917996,Randburg Animal Hospital,AfterHours_Emergency,False,True,,,28000\nCALL-5231,2026-11-17 23:12,Main_Line,Pet_Owner,Referral,Bird,None,Patient 132,0828123166,Rosebank Pet Health,Vet_Referral_Pending_Xrays,True,False,84,,27500\nCALL-5232,2026-10-25 16:06,Emergency_Line,Pet_Owner,Emergency,Cat,Bloat,Patient 133,0822905738,Sandton Vet Clinic,AfterHours_Emergency,True,False,35,2026-10-25 16:07,18000\nCALL-5233,2026-11-19 23:04,Emergency_Line,Pet_Owner,Emergency,Bird,Toxin ingestion,Patient 134,0824861679,Kempton Park Vet,Consult_Scheduled,True,False,77,2026-11-19 23:05,25500\nCALL-5234,2026-12-24 07:34,Main_Line,Pet_Owner,Routine,Dog,None,Patient 135,0827756157,,Discharge_Report_Sent,True,False,84,,2000\nCALL-5235,2026-12-19 16:52,Main_Line,Pet_Owner,Routine,Bird,None,Patient 136,0821719964,,Discharge_Report_Sent,True,False,60,,1000\nCALL-5236,2026-10-27 14:58,Main_Line,Pet_Owner,Routine,Dog,None,Patient 137,0826530529,,Consult_Scheduled,True,False,74,,1200\nCALL-5237,2026-11-29 10:46,Referral_Line,Referring_Vet,Referral,Reptile,None,Patient 138,0828864516,Rosebank Pet Health,Vet_Referral_Pending_Xrays,True,False,43,,31000\nCALL-5238,2026-10-01 14:49,Main_Line,Pet_Owner,Routine,Bird,None,Patient 139,0822557258,,Consult_Scheduled,True,False,83,,900\nCALL-5239,2026-10-24 23:20,Emergency_Line,Pet_Owner,Emergency,Cat,None,Patient 140,0825122737,Kempton Park Vet,AfterHours_Emergency,True,False,55,2026-10-24 23:22,10000\nCALL-5240,2026-11-29 02:55,Referral_Line,Referring_Vet,Referral,Rabbit,None,Patient 141,0829249798,Rosebank Pet Health,Consult_Scheduled,False,True,,,10500\nCALL-5241,2026-12-02 12:48,Emergency_Line,Pet_Owner,Emergency,Bird,Bloat,Patient 142,0827694525,Sandton Vet Clinic,AfterHours_Emergency,True,False,6,2026-12-02 12:53,17500\nCALL-5242,2026-12-20 10:55,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 143,0823939186,,Discharge_Report_Sent,True,False,53,,900\nCALL-5243,2026-10-02 23:24,Emergency_Line,Pet_Owner,Emergency,Reptile,Collapse,Patient 144,0829195229,Fourways GP Vets,AfterHours_Emergency,True,False,30,2026-10-02 23:26,13500\nCALL-5244,2026-11-19 14:40,Referral_Line,Referring_Vet,Referral,Bird,None,Patient 145,0829468835,Sandton Vet Clinic,Discharge_Report_Sent,True,False,22,,23000\nCALL-5245,2026-12-25 21:43,Emergency_Line,Pet_Owner,Emergency,Dog,Bloat,Patient 146,0829084072,Rosebank Pet Health,Consult_Scheduled,True,False,35,2026-12-25 21:44,19000\nCALL-5246,2026-11-25 14:17,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 147,0823852716,,Consult_Scheduled,True,False,84,,700\nCALL-5247,2026-10-08 14:17,Referral_Line,Referring_Vet,Referral,Dog,None,Patient 148,0821940845,Rosebank Pet Health,Consult_Scheduled,True,False,59,,19500\nCALL-5248,2026-12-07 02:47,Emergency_Line,Pet_Owner,Emergency,Cat,Toxin ingestion,Patient 149,0829802148,Kempton Park Vet,AfterHours_Emergency,True,False,31,2026-12-07 02:52,11000\nCALL-5249,2026-11-13 22:14,Emergency_Line,Pet_Owner,Emergency,Cat,Bloat,Patient 150,0824482942,Midrand Animal Clinic,Consult_Scheduled,True,False,7,2026-11-13 22:15,28500\nCALL-5250,2026-11-18 17:49,Emergency_Line,Pet_Owner,Emergency,Rabbit,Breathing difficulty,Patient 151,0828796457,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,6,2026-11-18 17:49,23000\nCALL-5251,2026-10-02 13:40,Referral_Line,Referring_Vet,Referral,Reptile,None,Patient 152,0825498225,Rosebank Pet Health,Discharge_Report_Sent,True,False,7,,26500\nCALL-5252,2026-11-06 03:12,Emergency_Line,Pet_Owner,Emergency,Cat,Bloat,Patient 153,0823600175,Rosebank Pet Health,Consult_Scheduled,True,False,43,2026-11-06 03:13,13000\nCALL-5253,2026-11-15 19:52,Emergency_Line,Pet_Owner,Emergency,Rabbit,Bloat,Patient 154,0825607116,Randburg Animal Hospital,Consult_Scheduled,True,False,69,2026-11-15 19:54,43500\nCALL-5254,2026-11-30 11:48,Main_Line,Pet_Owner,Referral,Reptile,None,Patient 155,0824025667,Rosebank Pet Health,Discharge_Report_Sent,True,False,33,,22500\nCALL-5255,2026-12-13 00:09,Emergency_Line,Pet_Owner,Emergency,Bird,Toxin ingestion,Patient 156,0827060238,Kempton Park Vet,AfterHours_Emergency,True,False,67,2026-12-13 00:10,46000\nCALL-5256,2026-11-06 16:13,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 157,0825603739,,Consult_Scheduled,True,False,80,,1100\nCALL-5257,2026-12-03 19:22,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 158,0822096105,Centurion Pet Practice,AfterHours_Emergency,False,True,,,10500\nCALL-5258,2026-10-02 05:25,Main_Line,Pet_Owner,Routine,Dog,None,Patient 159,0822330911,,Consult_Scheduled,True,False,17,,1400\nCALL-5259,2026-10-24 06:04,Emergency_Line,Pet_Owner,Emergency,Reptile,Toxin ingestion,Patient 160,0824757786,Centurion Pet Practice,Consult_Scheduled,False,True,,,41500\nCALL-5260,2026-10-20 13:50,Referral_Line,Referring_Vet,Referral,Cat,None,Patient 161,0826711103,Centurion Pet Practice,Vet_Referral_Pending_Xrays,True,False,35,,11500\nCALL-5261,2026-12-16 07:35,Referral_Line,Referring_Vet,Referral,Rabbit,None,Patient 162,0825731090,Sandton Vet Clinic,Vet_Referral_Pending_Xrays,False,True,,,20500\nCALL-5262,2026-10-26 01:09,Emergency_Line,Pet_Owner,Emergency,Cat,None,Patient 163,0821302059,Kempton Park Vet,AfterHours_Emergency,True,False,65,2026-10-26 01:11,33500\nCALL-5263,2026-11-03 00:32,Main_Line,Pet_Owner,Routine,Dog,None,Patient 164,0825715528,,Discharge_Report_Sent,True,False,20,,1400\nCALL-5264,2026-10-20 21:46,Referral_Line,Referring_Vet,Referral,Reptile,None,Patient 165,0822953513,Fourways GP Vets,Consult_Scheduled,True,False,79,,12500\nCALL-5265,2026-12-22 23:54,Emergency_Line,Pet_Owner,Emergency,Bird,Bloat,Patient 166,0826614245,Midrand Animal Clinic,Consult_Scheduled,True,False,11,2026-12-22 23:59,19000\nCALL-5266,2026-12-03 18:38,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 167,0829487391,Sandton Vet Clinic,AfterHours_Emergency,True,False,15,2026-12-03 18:38,31000\nCALL-5267,2026-10-08 10:59,Emergency_Line,Pet_Owner,Emergency,Reptile,Breathing difficulty,Patient 168,0826465149,Rosebank Pet Health,AfterHours_Emergency,True,False,29,2026-10-08 11:00,17500\nCALL-5268,2026-12-02 01:40,Emergency_Line,Pet_Owner,Emergency,Bird,Breathing difficulty,Patient 169,0826446967,Randburg Animal Hospital,AfterHours_Emergency,True,False,57,2026-12-02 01:41,33000\nCALL-5269,2026-10-21 19:14,Emergency_Line,Pet_Owner,Emergency,Reptile,Toxin ingestion,Patient 170,0829215728,Rosebank Pet Health,Consult_Scheduled,True,False,43,2026-10-21 19:19,35500\nCALL-5270,2026-10-02 18:44,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 171,0822927122,Randburg Animal Hospital,AfterHours_Emergency,True,False,15,2026-10-02 18:45,20000\nCALL-5271,2026-10-18 07:58,Emergency_Line,Pet_Owner,Emergency,Cat,Toxin ingestion,Patient 172,0823110688,Centurion Pet Practice,Consult_Scheduled,True,False,85,2026-10-18 08:01,41000\nCALL-5272,2026-10-27 00:52,Emergency_Line,Pet_Owner,Emergency,Cat,Breathing difficulty,Patient 173,0829434692,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,77,2026-10-27 00:53,23000\nCALL-5273,2026-11-24 02:30,Emergency_Line,Pet_Owner,Emergency,Reptile,Breathing difficulty,Patient 174,0821132860,Centurion Pet Practice,AfterHours_Emergency,True,False,44,2026-11-24 02:31,42500\nCALL-5274,2026-10-30 20:15,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 175,0828370765,,Discharge_Report_Sent,True,False,32,,1100\nCALL-5275,2026-10-19 08:55,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 176,0824075752,,Discharge_Report_Sent,True,False,77,,1300\nCALL-5276,2026-10-23 18:02,Emergency_Line,Pet_Owner,Emergency,Reptile,None,Patient 177,0824413267,Midrand Animal Clinic,AfterHours_Emergency,True,False,60,2026-10-23 18:04,14000\nCALL-5277,2026-11-15 12:58,Main_Line,Pet_Owner,Referral,Rabbit,None,Patient 178,0827066586,Rosebank Pet Health,Consult_Scheduled,True,False,86,,14500\nCALL-5278,2026-10-23 02:55,Main_Line,Pet_Owner,Routine,Dog,None,Patient 179,0825101846,,Discharge_Report_Sent,True,False,9,,1900\nCALL-5279,2026-12-23 15:09,Referral_Line,Referring_Vet,Referral,Reptile,None,Patient 180,0824180198,Bryanston Veterinary Rooms,Vet_Referral_Pending_Xrays,True,False,11,,28500\nCALL-5280,2026-11-22 15:39,Referral_Line,Referring_Vet,Referral,Rabbit,None,Patient 181,0829016205,Kempton Park Vet,Vet_Referral_Pending_Xrays,True,False,6,,12000\nCALL-5281,2026-11-07 06:19,Main_Line,Pet_Owner,Routine,Dog,None,Patient 182,0823553951,,Discharge_Report_Sent,True,False,78,,1000\nCALL-5282,2026-12-05 21:57,Referral_Line,Referring_Vet,Referral,Reptile,None,Patient 183,0821689375,Centurion Pet Practice,Vet_Referral_Pending_Xrays,True,False,68,,23000\nCALL-5283,2026-11-02 20:51,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 184,0824540840,,Consult_Scheduled,True,False,13,,1500\nCALL-5284,2026-12-18 14:56,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 185,0821709483,,Discharge_Report_Sent,True,False,43,,1200\nCALL-5285,2026-10-15 10:03,Emergency_Line,Pet_Owner,Emergency,Bird,Toxin ingestion,Patient 186,0827133143,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,30,2026-10-15 10:07,40000\nCALL-5286,2026-12-13 21:32,Emergency_Line,Pet_Owner,Emergency,Rabbit,Toxin ingestion,Patient 187,0828351711,Rosebank Pet Health,AfterHours_Emergency,True,False,76,2026-12-13 21:34,46000\nCALL-5287,2026-12-18 07:05,Referral_Line,Referring_Vet,Referral,Reptile,None,Patient 188,0821539861,Sandton Vet Clinic,Vet_Referral_Pending_Xrays,True,False,19,,12500\nCALL-5288,2026-10-07 23:55,Emergency_Line,Pet_Owner,Emergency,Dog,Trauma,Patient 189,0826526127,Sandton Vet Clinic,AfterHours_Emergency,True,False,62,2026-10-08 00:01,9500\nCALL-5289,2026-11-22 19:07,Emergency_Line,Pet_Owner,Emergency,Cat,Collapse,Patient 190,0825818629,Sandton Vet Clinic,Consult_Scheduled,False,False,,,39000\nCALL-5290,2026-10-18 03:32,Emergency_Line,Pet_Owner,Emergency,Reptile,None,Patient 191,0827841404,Rosebank Pet Health,Consult_Scheduled,True,False,66,2026-10-18 03:33,22500\nCALL-5291,2026-10-27 23:02,Emergency_Line,Pet_Owner,Emergency,Dog,Collapse,Patient 192,0827211380,Kempton Park Vet,AfterHours_Emergency,False,False,,,43000\nCALL-5292,2026-11-27 21:18,Emergency_Line,Pet_Owner,Emergency,Cat,Toxin ingestion,Patient 193,0829231558,Fourways GP Vets,AfterHours_Emergency,True,False,9,2026-11-27 21:20,13000\nCALL-5293,2026-10-30 11:13,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 194,0829211337,,Consult_Scheduled,True,False,50,,2400\nCALL-5294,2026-11-26 13:41,Emergency_Line,Pet_Owner,Emergency,Reptile,Breathing difficulty,Patient 195,0827368296,Randburg Animal Hospital,AfterHours_Emergency,True,False,72,2026-11-26 13:45,19500\nCALL-5295,2026-10-30 06:29,Main_Line,Pet_Owner,Routine,Cat,None,Patient 196,0824122559,,Discharge_Report_Sent,True,False,17,,900\nCALL-5296,2026-10-26 11:46,Main_Line,Pet_Owner,Routine,Bird,None,Patient 197,0823856347,,Consult_Scheduled,True,False,71,,2200\nCALL-5297,2026-11-26 11:25,Main_Line,Pet_Owner,Routine,Dog,None,Patient 198,0828717910,,Consult_Scheduled,True,False,80,,2400\nCALL-5298,2026-10-22 17:22,Main_Line,Pet_Owner,Routine,Dog,None,Patient 199,0824658347,,Consult_Scheduled,True,False,55,,1800\nCALL-5299,2026-11-07 15:38,Emergency_Line,Pet_Owner,Emergency,Cat,Toxin ingestion,Patient 200,0821985641,Randburg Animal Hospital,AfterHours_Emergency,True,False,30,2026-11-07 15:39,31500\nCALL-5300,2026-10-20 15:17,Emergency_Line,Pet_Owner,Emergency,Cat,Toxin ingestion,Patient 201,0821284642,Sandton Vet Clinic,Consult_Scheduled,True,False,7,2026-10-20 15:19,39000\nCALL-5301,2026-11-24 14:53,Emergency_Line,Pet_Owner,Emergency,Reptile,Collapse,Patient 202,0824304752,Randburg Animal Hospital,AfterHours_Emergency,True,False,10,2026-11-24 14:56,37000\nCALL-5302,2026-12-03 03:38,Emergency_Line,Pet_Owner,Emergency,Rabbit,Bloat,Patient 203,0827888498,Randburg Animal Hospital,AfterHours_Emergency,False,False,,,34000\nCALL-5303,2026-12-28 06:07,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 204,0826885955,Midrand Animal Clinic,AfterHours_Emergency,True,False,49,2026-12-28 06:10,42000\nCALL-5304,2026-10-14 04:38,Emergency_Line,Pet_Owner,Emergency,Cat,Collapse,Patient 205,0829634039,Sandton Vet Clinic,AfterHours_Emergency,True,False,14,2026-10-14 04:38,22000\nCALL-5305,2026-10-07 21:01,Emergency_Line,Pet_Owner,Emergency,Bird,Toxin ingestion,Patient 206,0828666931,Randburg Animal Hospital,AfterHours_Emergency,False,True,,,18000\nCALL-5306,2026-10-02 06:15,Emergency_Line,Pet_Owner,Emergency,Bird,Bloat,Patient 207,0823929655,Sandton Vet Clinic,AfterHours_Emergency,True,False,26,2026-10-02 06:16,15000\nCALL-5307,2026-12-26 23:49,Referral_Line,Referring_Vet,Referral,Reptile,None,Patient 208,0822164232,Sandton Vet Clinic,Consult_Scheduled,False,False,,,17500\nCALL-5308,2026-10-21 03:59,Main_Line,Pet_Owner,Routine,Reptile,None,Patient 209,0827582065,,Consult_Scheduled,True,False,80,,2300\nCALL-5309,2026-12-15 03:04,Emergency_Line,Pet_Owner,Emergency,Dog,Collapse,Patient 210,0822497723,Centurion Pet Practice,Consult_Scheduled,True,False,25,2026-12-15 03:05,26500\nCALL-5310,2026-11-04 02:58,Main_Line,Pet_Owner,Routine,Bird,None,Patient 211,0824645982,,Discharge_Report_Sent,True,False,39,,2200\nCALL-5311,2026-11-19 16:14,Referral_Line,Referring_Vet,Referral,Bird,None,Patient 212,0825892542,Bryanston Veterinary Rooms,Consult_Scheduled,True,False,19,,23500\nCALL-5312,2026-11-09 17:58,Emergency_Line,Pet_Owner,Emergency,Dog,None,Patient 213,0825639816,Randburg Animal Hospital,AfterHours_Emergency,True,False,79,2026-11-09 18:02,27500\nCALL-5313,2026-12-08 09:48,Main_Line,Pet_Owner,Routine,Cat,None,Patient 214,0829448729,,Consult_Scheduled,True,False,3,,1600\nCALL-5314,2026-11-10 17:48,Referral_Line,Referring_Vet,Referral,Dog,None,Patient 215,0825630398,Midrand Animal Clinic,Vet_Referral_Pending_Xrays,True,False,77,,23500\nCALL-5315,2026-12-12 22:40,Emergency_Line,Pet_Owner,Emergency,Dog,Breathing difficulty,Patient 216,0825785506,Randburg Animal Hospital,AfterHours_Emergency,False,True,,,31000\nCALL-5316,2026-12-10 10:41,Main_Line,Pet_Owner,Routine,Cat,None,Patient 217,0824413241,,Consult_Scheduled,True,False,62,,1500\nCALL-5317,2026-12-03 12:37,Main_Line,Pet_Owner,Routine,Rabbit,None,Patient 218,0825257331,,Discharge_Report_Sent,True,False,40,,2100\nCALL-5318,2026-10-05 19:10,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 219,0824661020,Randburg Animal Hospital,AfterHours_Emergency,False,True,,,16500\nCALL-5319,2026-11-03 14:23,Referral_Line,Referring_Vet,Referral,Dog,None,Patient 220,0827797728,Bryanston Veterinary Rooms,Consult_Scheduled,True,False,66,,31500\nCALL-5320,2026-12-27 04:26,Emergency_Line,Pet_Owner,Emergency,Rabbit,Toxin ingestion,Patient 221,0822111878,Bryanston Veterinary Rooms,AfterHours_Emergency,False,False,,,32000\nCALL-5321,2026-11-25 03:25,Emergency_Line,Pet_Owner,Emergency,Cat,Bloat,Patient 222,0824428683,Centurion Pet Practice,AfterHours_Emergency,True,False,39,2026-11-25 03:26,27000\nCALL-5322,2026-12-28 17:05,Main_Line,Pet_Owner,Referral,Reptile,None,Patient 223,0828540073,Kempton Park Vet,Vet_Referral_Pending_Xrays,False,False,,,15000\nCALL-5323,2026-12-28 14:39,Referral_Line,Referring_Vet,Referral,Dog,None,Patient 224,0827264437,Rosebank Pet Health,Vet_Referral_Pending_Xrays,True,False,44,,21000\nCALL-5324,2026-12-20 01:46,Emergency_Line,Pet_Owner,Emergency,Reptile,Toxin ingestion,Patient 225,0823244720,Rosebank Pet Health,Consult_Scheduled,True,False,8,2026-12-20 01:47,23500\nCALL-5325,2026-12-11 11:09,Main_Line,Pet_Owner,Routine,Cat,None,Patient 226,0825485361,,Discharge_Report_Sent,True,False,74,,800\nCALL-5326,2026-12-23 08:28,Emergency_Line,Pet_Owner,Emergency,Bird,Breathing difficulty,Patient 227,0823698770,Randburg Animal Hospital,Consult_Scheduled,True,False,48,2026-12-23 08:32,20000\nCALL-5327,2026-12-29 07:14,Main_Line,Pet_Owner,Routine,Dog,None,Patient 228,0823200435,,Discharge_Report_Sent,True,False,58,,800\nCALL-5328,2026-12-10 00:00,Emergency_Line,Pet_Owner,Emergency,Cat,None,Patient 229,0829381372,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,66,2026-12-10 00:06,10500\nCALL-5329,2026-12-04 23:40,Emergency_Line,Pet_Owner,Emergency,Rabbit,Breathing difficulty,Patient 230,0826350111,Fourways GP Vets,AfterHours_Emergency,True,False,51,2026-12-04 23:45,38000\nCALL-5330,2026-11-25 19:07,Emergency_Line,Pet_Owner,Emergency,Rabbit,Toxin ingestion,Patient 231,0826826214,Centurion Pet Practice,Consult_Scheduled,True,False,32,2026-11-25 19:11,19000\nCALL-5331,2026-12-13 00:44,Emergency_Line,Pet_Owner,Emergency,Rabbit,None,Patient 232,0823130848,Fourways GP Vets,AfterHours_Emergency,True,False,6,2026-12-13 00:47,13500\nCALL-5332,2026-10-18 00:37,Emergency_Line,Pet_Owner,Emergency,Dog,None,Patient 233,0823212775,Bryanston Veterinary Rooms,AfterHours_Emergency,False,False,,,10500\nCALL-5333,2026-11-01 05:19,Emergency_Line,Pet_Owner,Emergency,Reptile,Bloat,Patient 234,0827058984,Randburg Animal Hospital,AfterHours_Emergency,True,False,76,2026-11-01 05:23,16500\nCALL-5334,2026-10-17 13:10,Referral_Line,Referring_Vet,Referral,Cat,None,Patient 235,0822761890,Centurion Pet Practice,Consult_Scheduled,True,False,55,,14000\nCALL-5335,2026-11-21 11:52,Referral_Line,Referring_Vet,Referral,Bird,None,Patient 236,0826769513,Rosebank Pet Health,Discharge_Report_Sent,True,False,7,,14500\nCALL-5336,2026-12-12 03:47,Emergency_Line,Pet_Owner,Emergency,Dog,Collapse,Patient 237,0825373748,Rosebank Pet Health,AfterHours_Emergency,True,False,81,2026-12-12 03:48,19500\nCALL-5337,2026-10-31 19:04,Emergency_Line,Pet_Owner,Emergency,Cat,None,Patient 238,0828073720,Fourways GP Vets,AfterHours_Emergency,True,False,36,2026-10-31 19:08,17500\nCALL-5338,2026-12-23 23:16,Emergency_Line,Pet_Owner,Emergency,Bird,Breathing difficulty,Patient 239,0822604741,Bryanston Veterinary Rooms,AfterHours_Emergency,True,False,63,2026-12-23 23:18,44500\nCALL-5339,2026-10-20 16:38,Referral_Line,Referring_Vet,Referral,Rabbit,None,Patient 240,0826828523,Kempton Park Vet,Consult_Scheduled,True,False,30,,12000\n"
 };
@@ -526,147 +576,6 @@ function barChart(rows, opts){
   return svg.join("");
 }
 
-var STATE = { model:null, analysis:null, question:0, sourceLabel:"sample" };
-var QUESTIONS = [
-  {q:"Which emergencies came in overnight, and how long before a vet was alerted?"},
-  {q:"Which referrals are still waiting for X-rays, and how old are they?"},
-  {q:"Which referring clinics send the most work, and who never gets a discharge report?"},
-  {q:"How many calls rang out or were abandoned, and at what hours?"}
-];
-function tile(k, v, n){ return '<div class="tile"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div>' + (n?'<div class="n">' + esc(n) + '</div>':'') + '</div>'; }
-function clean(s){ return esc(String(s).replace(/_/g," ")); }
-function secs(s){ if (s===null||!isFinite(s)) return "—"; if (s<90) return Math.round(s)+" sec"; if (s<5400) return (s/60).toFixed(1)+" min"; return (s/3600).toFixed(1)+" hrs"; }
-
-function renderKpis(a){
-  var rows = [
-    {k:"Calls in the export", v:fmtInt(a.counts.calls), n:fmtInt(a.counts.emergencies) + " emergencies", cls:""},
-    {k:"Overnight emergencies", v:fmtInt(a.counts.afterHoursEmergencies), n:fmtR0(a.totals.afterHoursValue) + " of case value", cls:""},
-    {k:"No vet alert recorded", v:fmtInt(a.totals.noAlert), n:"of those overnight calls", cls:a.totals.noAlert?"alert":""},
-    {k:"Alert took over 3 minutes", v:fmtInt(a.totals.slowAlert), n:"middle alert " + secs(a.totals.medianAlert), cls:a.totals.slowAlert?"alert":""},
-    {k:"Waiting for X-rays", v:fmtInt(a.counts.pending), n:fmtR0(a.totals.pendingValue) + " in referrals", cls:a.counts.pending?"alert":""},
-    {k:"Calls not answered", v:fmtInt(a.counts.missed), n:fmtInt(a.counts.abandoned) + " of them hung up", cls:a.counts.missed?"alert":""}
-  ];
-  el("kpis").innerHTML = rows.map(function(r){
-    return '<div class="kpi ' + r.cls + '"><div class="k">' + esc(r.k) + '</div><div class="v">' + r.v + '</div><div class="n">' + esc(r.n) + '</div></div>';
-  }).join("");
-}
-
-function answer(i, a){
-  var t = el("ansTiles"), g = el("ansGuard"), act = el("ansAction"), ch = el("ansChart"), head = el("ansHead");
-  ch.innerHTML = ""; act.className = "note action"; act.innerHTML = "";
-
-  if (i===0){
-    head.textContent = fmtInt(a.counts.afterHoursEmergencies) + " overnight emergencies, " + fmtInt(a.totals.noAlert) + " with no vet alert recorded";
-    t.innerHTML = tile("Overnight emergencies", fmtInt(a.counts.afterHoursEmergencies), fmtR0(a.totals.afterHoursValue) + " of case value") +
-                  tile("No alert recorded", fmtInt(a.totals.noAlert), "nobody can prove a vet was told") +
-                  tile("Over 3 minutes", fmtInt(a.totals.slowAlert), "from call to alert") +
-                  tile("Middle alert time", secs(a.totals.medianAlert), "where half were faster");
-    var buckets = [{label:"Under 1 min", value:0},{label:"1 to 3 min", value:0},{label:"3 to 5 min", value:0},{label:"Over 5 min", value:0},{label:"No alert", value:0}];
-    a.afterList.forEach(function(c){
-      if (c.alertSeconds === null) buckets[4].value++;
-      else if (c.alertSeconds < 60) buckets[0].value++;
-      else if (c.alertSeconds <= 180) buckets[1].value++;
-      else if (c.alertSeconds <= 300) buckets[2].value++;
-      else buckets[3].value++;
-    });
-    ch.innerHTML = barChart(buckets.map(function(b){ return {label:b.label, value:b.value, text:fmtInt(b.value) + " calls"}; }), {label:"How fast the vet was alerted on overnight emergencies"});
-    g.innerHTML = '<span class="lbl">What an alert timestamp proves</span>Only that the system wrote down that a vet was alerted. It does not prove the vet read it. The calls with no timestamp at all are the ones to check by hand, because the record cannot say whether anyone was told.';
-    act.innerHTML = '<span class="lbl">What to do first</span>' + (a.totals.noAlert
-      ? 'Pull the ' + fmtInt(a.totals.noAlert) + ' overnight emergencies with no alert timestamp and check them against the ICU log. If the alert genuinely was not sent, that is the gap the voice desk closes first.'
-      : 'Every overnight emergency has an alert recorded.');
-  }
-
-  if (i===1){
-    head.textContent = fmtInt(a.counts.pending) + " referrals still waiting for X-rays, " + fmtR0(a.totals.pendingValue) + " of case value";
-    t.innerHTML = tile("Waiting for X-rays", fmtInt(a.counts.pending), "referrals handed over") +
-                  tile("Case value", fmtR0(a.totals.pendingValue), "at the CRM estimate") +
-                  tile("Oldest", a.oldestPending ? fmtInt(Math.round(a.oldestPending.ageDays)) + " days" : "—", a.oldestPending ? a.oldestPending.clinic : "") +
-                  tile("Clinics affected", fmtInt(a.clinicRows.filter(function(c){ return c.pending>0; }).length), "referring practices");
-    ch.innerHTML = barChart(a.clinicRows.filter(function(c){ return c.pending>0; }).map(function(c){
-      return {label:c.clinic, value:c.pending, text:fmtInt(c.pending) + " · " + fmtR0(c.value)};
-    }), {label:"Referrals waiting for X-rays, by referring clinic"});
-    g.innerHTML = '<span class="lbl">Why this one matters</span>A referral that waits for X-rays is a case the referring vet has already handed over and cannot follow. The age is measured to the last call in the export, so it is the real wait, not a guess.';
-    act.innerHTML = '<span class="lbl">What to do first</span>' + (a.oldestPending
-      ? 'Chase the oldest: ' + esc(a.oldestPending.clinic) + ', ' + esc(a.oldestPending.id) + ', waiting ' + fmtInt(Math.round(a.oldestPending.ageDays)) + ' days. Then fix the intake step that lets a referral sit without the images being requested.'
-      : 'No referral is waiting for X-rays.');
-  }
-
-  if (i===2){
-    var top = a.clinicRows[0];
-    head.textContent = (top ? esc(top.clinic) + " sends the most work: " + fmtInt(top.calls) + " calls" : "No referring clinics in the export");
-    t.innerHTML = tile("Referring clinics", fmtInt(a.counts.clinics), "in the export") +
-                  tile("Biggest sender", top ? esc(top.clinic) : "—", top ? fmtInt(top.calls) + " calls" : "") +
-                  tile("Never had a discharge report", fmtInt(a.neverDischarged.length), a.neverDischarged.map(function(c){ return c.clinic; }).slice(0,2).join(", ")) +
-                  tile("Case value from clinics", fmtR0(a.clinicRows.reduce(function(s,c){ return s+c.value; }, 0)), "at the CRM estimate");
-    ch.innerHTML = barChart(a.clinicRows.map(function(c){
-      return {label:c.clinic, value:c.calls, text:fmtInt(c.calls) + " · " + fmtPct(c.dischargeRate,0) + " closed"};
-    }), {label:"Calls by referring clinic, with the share that reached a discharge report"});
-    g.innerHTML = '<span class="lbl">What a discharge rate is here</span>The share of that clinic\'s calls whose pipeline stage reads discharge report sent. It is a stage in the export, not proof the email arrived. A clinic at zero has never had a case closed in the record.';
-    act.innerHTML = '<span class="lbl">What to do first</span>' + (a.neverDischarged.length
-      ? esc(a.neverDischarged[0].clinic) + ' has sent ' + fmtInt(a.neverDischarged[0].calls) + ' cases and never received a discharge report in this export. That is the relationship to repair before chasing new referrals.'
-      : 'Every referring clinic has had at least one discharge report sent.');
-  }
-
-  if (i===3){
-    var worstHour = null, worstN = -1;
-    Object.keys(a.byHour).forEach(function(h){ if (a.byHour[h] > worstN){ worstN = a.byHour[h]; worstHour = h; } });
-    head.textContent = fmtInt(a.counts.missed) + " calls were not answered, " + fmtInt(a.counts.abandoned) + " of them abandoned";
-    t.innerHTML = tile("Not answered", fmtInt(a.counts.missed), fmtR0(a.totals.missedValue) + " at the CRM estimate") +
-                  tile("Hung up", fmtInt(a.counts.abandoned), "caller gave up waiting") +
-                  tile("Worst hour", worstHour === null ? "—" : String(worstHour).padStart(2,"0") + ":00", fmtInt(worstN) + " calls lost") +
-                  tile("Lost overnight", fmtInt(a.counts.missedAfterHours), "of the " + fmtInt(a.counts.missed) + " not answered");
-    var hours = [];
-    Object.keys(a.byHour).forEach(function(h){ hours.push({label:String(h).padStart(2,"0")+":00", value:a.byHour[h], text:fmtInt(a.byHour[h])}); });
-    ch.innerHTML = barChart(hours.filter(function(h){ return h.value > 0; }), {label:"Unanswered calls by hour of the day"});
-    g.innerHTML = '<span class="lbl">What a missed call costs here</span>Each unanswered call carries the CRM case estimate, which is what that kind of case is worth if it comes in. It is not a bill and not a promise: it is the size of the hole, and the hours with the most of them are where an answering service earns its keep.';
-    act.innerHTML = '<span class="lbl">What to do first</span>' + (worstHour === null ? 'No calls were lost in this export.'
-      : 'The ' + String(worstHour).padStart(2,"0") + ':00 hour lost ' + fmtInt(worstN) + ' calls. Compare that hour with who is on the desk, and let the voice agent cover exactly that window first.');
-  }
-}
-
-function renderQuestion(i){
-  STATE.question = i;
-  var chips = el("chips").children;
-  for (var k=0;k<chips.length;k++) chips[k].setAttribute("aria-pressed", k===i ? "true" : "false");
-  el("ansQ").textContent = "Question " + (i+1) + " of 4";
-  answer(i, STATE.analysis);
-}
-function tableHTML(headers, rows){
-  return '<thead><tr>' + headers.map(function(x){ return '<th>' + esc(x) + '</th>'; }).join("") + '</tr></thead>' +
-    '<tbody>' + rows.map(function(r){ return '<tr>' + r.map(function(c){
-      var v = (c && c.v !== undefined) ? c.v : c; var k = (c && c.cls) ? ' class="' + c.cls + '"' : '';
-      return '<td' + k + '>' + v + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody>';
-}
-function renderTables(a){
-  el("tblClinics").innerHTML = tableHTML(
-    ["Referring clinic","Calls","Emergencies","Waiting for X-rays","Discharge reports sent","Share closed","Case value","Last contact"],
-    a.clinicRows.map(function(c){
-      return [esc(c.clinic), fmtInt(c.calls), fmtInt(c.emergencies), {v:fmtInt(c.pending), cls:c.pending?"neg":""},
-              fmtInt(c.discharged), {v:fmtPct(c.dischargeRate), cls:c.discharged===0?"neg":""}, fmtR0(c.value), c.last ? prettyStamp(c.last) : "—"];
-    }));
-  el("tblPending").innerHTML = tableHTML(
-    ["Call","Received","Clinic","Urgency","Species","Case value","Days waiting"],
-    a.pendingList.map(function(c){
-      return [esc(c.id), c.received ? prettyStamp(c.received) : "—", esc(c.clinic || "—"), clean(c.urgency), esc(c.species), fmtR0(c.value),
-              {v:fmtInt(Math.round(c.ageDays)), cls:c.ageDays>14?"neg":""}];
-    }));
-  var hours = [];
-  Object.keys(a.byHour).forEach(function(h){ hours.push({label:String(h).padStart(2,"0")+":00", value:a.byHour[h], text:fmtInt(a.byHour[h])}); });
-  el("chartHours").innerHTML = barChart(hours.filter(function(h){ return h.value>0; }), {label:"Unanswered calls by hour"});
-  el("hourNote").innerHTML = '<span class="lbl">Reading the hours</span>Each bar is the number of calls the export marks as not answered in that hour of the day, added up over the whole export. The night hours are the ones a front desk cannot cover, and they are the ones an answering service is bought for.';
-  el("checks").innerHTML = a.checks.map(function(c){ return '<li class="' + (c.s==="flag"?"flag":"ok") + '">' + esc(c.t) + '</li>'; }).join("");
-}
-function recompute(){
-  var m = STATE.model;
-  if (m.errors && m.errors.length){
-    el("kpis").innerHTML = '<div class="kpi alert" style="grid-column:1/-1"><div class="k">Cannot read the file</div><div class="v" style="font-size:16px">' + esc(m.errors.join(" ")) + '</div></div>';
-    return;
-  }
-  var a = analyse(m);
-  STATE.analysis = a;
-  el("asAt").textContent = a.asAt ? ("Records to " + prettyStamp(a.asAt)) : "No dates found";
-  renderKpis(a); renderTables(a); renderQuestion(STATE.question);
-}
 
 var TRIAGE = {
   emergency: [
@@ -690,65 +599,455 @@ function triageCall(text){
   out.advice = TRIAGE.medicalAdvice.test(text);
   return out;
 }
-function setFieldState(key, state, msg){
-  var f = el("f-" + key); f.className = "field" + (state ? " " + state : ""); f.querySelector(".state").textContent = msg;
+
+/* ---------------- state ---------------- */
+var S = { model:null, analysis:null, view:"voice", cards:[], nextId:1, drawer:null, call:null, q:0, source:"sample" };
+var STAGES = [
+  {k:"AfterHours_Emergency", label:"Incoming emergency"},
+  {k:"Vet_Referral_Pending_Xrays", label:"Referral, waiting on X-rays"},
+  {k:"Consult_Scheduled", label:"Consult scheduled"},
+  {k:"Discharge_Report_Sent", label:"Discharge report sent"}
+];
+function stageLabel(s){
+  for (var i=0;i<STAGES.length;i++) if (STAGES[i].k === s) return STAGES[i].label;
+  return String(s).replace(/_/g," ");
 }
-function loadFile(){
-  var input = el("in-calls"), file = input.files && input.files[0];
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(){
-    var text = String(reader.result), t = parseCSV(text);
-    var miss = checkColumns(t, SPEC.calls);
-    if (miss.length){ setFieldState("calls", "err", "Missing columns: " + miss.join(", ")); return; }
-    setFieldState("calls", "ok", fmtInt(t.rows.length) + " rows read");
-    STATE.model = buildModel({calls: text});
-    STATE.sourceLabel = "own";
-    el("dataBadgeText").textContent = "Your export · read in this browser";
-    el("dataBadge").style.background = "#86efac"; el("dataBadge").style.color = "#06381c";
-    el("sourceNote").textContent = "Showing your export. Nothing was uploaded or stored.";
-    recompute();
+function urgencyPill(u){
+  if (/emerg/i.test(u)) return '<span class="pill red">Emergency</span>';
+  if (/refer/i.test(u)) return '<span class="pill amber">Referral</span>';
+  if (/routine/i.test(u)) return '<span class="pill green">Routine</span>';
+  return '<span class="pill grey">' + esc(u) + '</span>';
+}
+function clock(d){ return d ? String(d.getUTCHours()).padStart(2,"0") + ":" + String(d.getUTCMinutes()).padStart(2,"0") : ""; }
+function whenText(d){ return d ? prettyDate(d) + " " + clock(d) : "—"; }
+function secs(s){
+  if (s === null || s === undefined || !isFinite(s)) return "no alert recorded";
+  if (s < 90) return Math.round(s) + " sec";
+  if (s < 5400) return (s/60).toFixed(1).replace(".0","") + " min";
+  return (s/3600).toFixed(1).replace(".0","") + " hrs";
+}
+
+/* ---------------- cards from the export ---------------- */
+function buildCards(){
+  var calls = S.model.calls.slice().sort(function(a,b){ return (b.received?b.received.getTime():0)-(a.received?a.received.getTime():0); });
+  var out = [];
+  STAGES.forEach(function(st){ out = out.concat(calls.filter(function(c){ return c.stage === st.k; }).slice(0, 6)); });
+  return out.map(function(c){
+    return { id:c.id, pet:c.id.replace("CALL-","Case "), species:c.species, urgency:c.urgency, flag:c.flag,
+             clinic:c.clinic || "Owner call", phone:"", stage:c.stage, value:c.value, received:c.received,
+             alertSeconds:c.alertSeconds, transcript:null, xraySent:null, discharge:[] };
+  });
+}
+function renderBoard(){
+  var counts = {};
+  S.cards.forEach(function(c){ counts[c.stage] = (counts[c.stage]||0)+1; });
+  el("boardCount").textContent = S.cards.length + " cases on the board";
+  el("kanban").innerHTML = STAGES.map(function(st){
+    var list = S.cards.filter(function(c){ return c.stage === st.k; });
+    return '<div class="col" data-col="' + st.k + '"><h3>' + esc(st.label) + ' <span>' + list.length + '</span></h3>' +
+      list.map(function(c){
+        return '<div class="card" draggable="true" data-case="' + esc(c.id) + '">' +
+          '<div class="top"><span class="pet">' + esc(c.pet) + '</span><span class="val">' + (c.value ? fmtR0(c.value) : "&mdash;") + '</span></div>' +
+          '<div class="meta">' + esc(c.species) + ' &middot; ' + esc(c.clinic) + '</div>' +
+          '<div class="meta">' + (c.received ? whenText(c.received) : "") + (c.alertSeconds !== null && c.alertSeconds !== undefined ? " &middot; vet alerted in " + secs(c.alertSeconds) : "") + '</div>' +
+          '<div class="tags">' + urgencyPill(c.urgency) + (/xray/i.test(c.stage) ? '<span class="pill violet" style="background:#EDE9FE;color:#5B21B6">X-rays out</span>' : '') +
+          (c.flag && c.flag !== "None" ? '<span class="pill grey">' + esc(c.flag) + '</span>' : '') + '</div></div>';
+      }).join("") + '</div>';
+  }).join("");
+  wireBoard();
+}
+function wireBoard(){
+  Array.prototype.forEach.call(document.querySelectorAll(".card"), function(card){
+    card.onclick = function(){ openCase(card.getAttribute("data-case")); };
+    card.ondragstart = function(e){ e.dataTransfer.setData("text/plain", card.getAttribute("data-case")); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".col"), function(col){
+    col.ondragover = function(e){ e.preventDefault(); col.classList.add("drop"); };
+    col.ondragleave = function(){ col.classList.remove("drop"); };
+    col.ondrop = function(e){
+      e.preventDefault(); col.classList.remove("drop");
+      var id = e.dataTransfer.getData("text/plain");
+      var c = S.cards.filter(function(x){ return x.id === id; })[0];
+      if (!c) return;
+      c.stage = col.getAttribute("data-col");
+      if (/discharge/i.test(c.stage) && !c.discharge.length) c.discharge = ["Discharge letter drafted", "Referring clinic emailed", "Owner called with the outcome"];
+      renderBoard(); if (S.drawer === id) openCase(id);
+    };
+  });
+}
+
+/* ---------------- case drawer ---------------- */
+function caseById(id){ return S.cards.filter(function(c){ return c.id === id; })[0]; }
+function openCase(id){
+  var c = caseById(id); if (!c) return;
+  S.drawer = id;
+  el("drawerTitle").textContent = c.pet;
+  el("drawerSub").textContent = c.species + " · " + (c.clinic || "owner call") + " · " + stageLabel(c.stage);
+  var tr = c.transcript ? c.transcript.map(function(l){
+    return '<div class="tline ' + (l.who==="caller"?"caller":(l.who==="desk"?"desk":"sys")) + '" style="max-width:100%;background:#F9FAFB;color:#111827"><div class="who">' + esc(l.who === "caller" ? "Caller" : (l.who === "desk" ? "Desk" : "Record")) + '</div>' + esc(l.text) + '</div>';
+  }).join("") : '<div class="muted" style="font-size:12.8px">The export carries no call recording or transcript for this case, only the call record.</div>';
+  el("drawerBody").innerHTML =
+    '<div class="dl">' +
+      '<span class="k">Case</span><span class="v">' + esc(c.id) + '</span>' +
+      '<span class="k">Urgency</span><span class="v">' + esc(c.urgency) + (c.flag && c.flag !== "None" ? " · " + esc(c.flag) : "") + '</span>' +
+      '<span class="k">Received</span><span class="v">' + esc(c.received ? whenText(c.received) : "—") + '</span>' +
+      '<span class="k">Vet alerted</span><span class="v">' + esc(c.alertSeconds !== null && c.alertSeconds !== undefined ? "in " + secs(c.alertSeconds) : "no alert recorded") + '</span>' +
+      '<span class="k">Referring clinic</span><span class="v">' + esc(c.clinic || "—") + '</span>' +
+      '<span class="k">Estimated value</span><span class="v">' + (c.value ? fmtR0(c.value) : "not set yet") + '</span>' +
+    '</div>' +
+    '<div class="section-h">The call</div>' + tr +
+    '<div class="section-h">Referring vet</div>' +
+    '<div class="dl"><span class="k">X-ray request</span><span class="v">' + esc(c.xraySent ? "sent " + whenText(c.xraySent) : (/xray/i.test(c.stage) ? "outstanding" : "not needed")) + '</span>' +
+    '<span class="k">Discharge to clinic</span><span class="v">' + (/discharge/i.test(c.stage) ? "sent" : "not yet") + '</span></div>' +
+    '<div class="section-h">Discharge checklist</div>' +
+    ["Discharge letter drafted","Referring clinic emailed","Owner called with the outcome"].map(function(t,i){
+      var on = c.discharge.indexOf(t) > -1;
+      return '<label class="check"><input type="checkbox" data-chk="' + i + '"' + (on ? " checked" : "") + '><span>' + esc(t) + '</span></label>';
+    }).join("") +
+    '<div class="move"><select id="moveStage">' + STAGES.map(function(s){ return '<option value="' + s.k + '"' + (s.k===c.stage?" selected":"") + '>' + esc(s.label) + '</option>'; }).join("") + '</select><button class="btn small" id="moveBtn">Move case</button></div>' +
+    '<div class="note">This board is the hospital\'s own pipeline, read from the export. Moves you make here stay in this browser and are not written back to any system.</div>';
+  Array.prototype.forEach.call(el("drawerBody").querySelectorAll("[data-chk]"), function(box){
+    box.onchange = function(){
+      var t = ["Discharge letter drafted","Referring clinic emailed","Owner called with the outcome"][Number(box.getAttribute("data-chk"))];
+      var i = c.discharge.indexOf(t);
+      if (box.checked && i === -1) c.discharge.push(t);
+      if (!box.checked && i > -1) c.discharge.splice(i,1);
+    };
+  });
+  el("moveBtn").onclick = function(){ c.stage = el("moveStage").value; renderBoard(); openCase(id); };
+  el("drawer").classList.add("open");
+  el("drawer").setAttribute("aria-hidden","false");
+}
+function closeDrawer(){ el("drawer").classList.remove("open"); el("drawer").setAttribute("aria-hidden","true"); S.drawer = null; }
+
+/* ---------------- voice desk ---------------- */
+var GREETING = "Good evening, Fourways Emergency Hospital. A vet is on site tonight. Tell me what has happened and how long ago.";
+function callState(text){ el("waveState").textContent = text; }
+function addLine(who, text){
+  var d = document.createElement("div");
+  d.className = "tline " + (who === "caller" ? "caller" : (who === "desk" ? "desk" : "sys"));
+  d.innerHTML = '<div class="who">' + (who === "caller" ? "Caller" : (who === "desk" ? "Desk" : "Record")) + '</div>' + esc(text);
+  el("transcript").appendChild(d);
+  el("transcript").scrollTop = el("transcript").scrollHeight;
+}
+function speak(text){
+  try {
+    if (!window.speechSynthesis) return;
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-ZA"; u.rate = 1.02; u.pitch = 1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  } catch(e) {}
+}
+var waveTimer = null;
+function waveStart(){
+  el("wave").classList.add("live");
+  var bars = el("wave").children;
+  waveTimer = setInterval(function(){
+    Array.prototype.forEach.call(bars, function(b){ b.style.height = (6 + Math.random()*54) + "px"; });
+  }, 130);
+}
+function waveStop(){
+  el("wave").classList.remove("live");
+  if (waveTimer) clearInterval(waveTimer);
+  waveTimer = null;
+  Array.prototype.forEach.call(el("wave").children, function(b){ b.style.height = "4px"; });
+}
+var recognition = null;
+function startListening(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ callState("Type what the caller says below"); return; }
+  try {
+    recognition = new SR();
+    recognition.lang = "en-ZA"; recognition.interimResults = false; recognition.continuous = false;
+    recognition.onresult = function(ev){
+      var t = ev.results[0][0].transcript;
+      callerSays(t);
+    };
+    recognition.onerror = function(){ callState("Microphone not available — type what the caller says"); };
+    recognition.start();
+    callState("Listening");
+  } catch(e){ callState("Type what the caller says below"); }
+}
+function startCall(){
+  S.call = { lines:[], triaged:null, guard:[], started:new Date() };
+  el("transcript").innerHTML = "";
+  el("did").innerHTML = '<div class="row"><span class="k">Waiting</span><span class="v">for the caller to speak</span></div>';
+  el("triagePills").innerHTML = '<span class="pill teal">Call connected</span><span class="pill grey">Not triaged yet</span>';
+  el("callLabel").textContent = "End call";
+  el("callSub").textContent = "Listening on this device";
+  waveStart(); startListening();
+  addLine("desk", GREETING); speak(GREETING);
+  el("callerText").focus();
+  renderGuard();
+}
+function endCall(){
+  waveStop();
+  el("callLabel").textContent = "Test a call";
+  el("callSub").textContent = "Uses this device's microphone, or type below";
+  callState("Call ended");
+  if (recognition){ try { recognition.stop(); } catch(e){} recognition = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  S.call = null;
+}
+function speciesOf(t){
+  if (/\bdog|puppy|pup\b/i.test(t)) return "Dog";
+  if (/\bcat|kitten\b/i.test(t)) return "Cat";
+  if (/\bbird|parrot|cockatiel\b/i.test(t)) return "Bird";
+  if (/\brabbit|bunny\b/i.test(t)) return "Rabbit";
+  if (/\breptile|snake|lizard|gecko\b/i.test(t)) return "Reptile";
+  if (/\bguinea|hamster\b/i.test(t)) return "Small mammal";
+  return "Not stated";
+}
+function callerSays(text){
+  text = String(text||"").trim();
+  if (!text) return;
+  if (!S.call) startCall();
+  if (!S.call.species) S.call.species = speciesOf(text);
+  addLine("caller", text);
+  S.call.lines.push({who:"caller", text:text});
+  var t = triageCall(text);
+  var reply, guard = [];
+  if (t.advice) {
+    reply = "I can't give a dose or a diagnosis — that has to be a vet. I am putting this straight through to the vet on duty now. Please bring the packaging or the medicine with you.";
+    guard.push("No diagnosis given");
+    guard.push("No dose or medicine advised — handed to the vet on duty");
+  } else if (t.urgency === "Emergency") {
+    reply = "Thank you — that is an emergency. A vet is on site now. Bring the packaging or whatever he swallowed with you. The emergency consult is R1 250 to be seen tonight, and we are at 14 Witkoppen Road, Fourways. How long ago did it happen?";
+    guard.push("No diagnosis given");
+    guard.push("Vet on site confirmed before any arrival advice");
+  } else if (t.urgency === "Referral") {
+    reply = "Thank you. Is the X-ray with you or still coming through? I am logging the referral now and the vet will call your clinic back tonight.";
+    guard.push("No diagnosis given");
+  } else {
+    reply = "I can help with that. Is the morning or the afternoon easier for you? I will put the request in and the day team confirms the time.";
+    guard.push("No diagnosis given");
+  }
+  setTimeout(function(){
+    addLine("desk", reply); speak(reply);
+    S.call.lines.push({who:"desk", text:reply});
+    var prev = S.call.triaged || {};
+    var rank = {Emergency:3, Referral:2, Routine:1};
+    var merged = {
+      urgency: (rank[t.urgency]||0) > (rank[prev.urgency]||0) ? t.urgency : prev.urgency,
+      flag: t.flag || prev.flag || null,
+      why: (prev.why||[]).concat(t.why||[]),
+      escalate: !!(t.escalate || prev.escalate),
+      advice: !!(t.advice || prev.advice)
+    };
+    S.call.triaged = merged;
+    S.call.guard = (S.call.guard||[]).concat(guard).filter(function(v,i,arr){ return arr.indexOf(v) === i; });
+    renderTriage(merged, text);
+    renderGuard();
+    if (!S.call.cardId) S.call.cardId = createCase(merged, text);
+    else updateCase(S.call.cardId, merged, S.call.lines);
+  }, 420);
+}
+function renderTriage(t, text){
+  var pills = [];
+  if (t.urgency === "Emergency") pills.push('<span class="pill red">Red — immediate, ICU trauma</span>');
+  else if (t.urgency === "Referral") pills.push('<span class="pill amber">Amber — vet referral</span>');
+  else if (t.urgency === "Routine") pills.push('<span class="pill green">Green — routine callback</span>');
+  else pills.push('<span class="pill grey">Not enough to triage</span>');
+  if (t.flag) pills.push('<span class="pill grey">' + esc(t.flag) + '</span>');
+  if (t.advice) pills.push('<span class="pill amber">Asked for advice — refused, handed to a vet</span>');
+  if (t.escalate) pills.push('<span class="pill teal">ICU desk alerted</span>');
+  el("triagePills").innerHTML = pills.join("");
+  var species = (S.call && S.call.species) || speciesOf(text);
+  el("did").innerHTML =
+    '<div class="row"><span class="k">Case written</span><span class="v">new card on the board</span></div>' +
+    '<div class="row"><span class="k">Urgency</span><span class="v">' + esc(t.urgency || "not set") + '</span></div>' +
+    '<div class="row"><span class="k">Red flag</span><span class="v">' + esc(t.flag || "none heard") + '</span></div>' +
+    '<div class="row"><span class="k">Species</span><span class="v">' + esc(species) + '</span></div>' +
+    '<div class="row"><span class="k">Vet alert</span><span class="v">' + (t.escalate ? "sent to the ICU desk" : "not needed") + '</span></div>' +
+    '<div class="row"><span class="k">Estimated value</span><span class="v">left for the vet to set</span></div>';
+  callState("Triaged in this browser — " + (t.urgency || "unclear"));
+}
+function renderGuard(){
+  var base = [
+    "Never names a condition or a cause: it records what the caller said.",
+    "Never gives a medicine, a dose or a home treatment.",
+    "Never promises a price for surgery or a stay; it states the consult fee only.",
+    "Anything that sounds like advice is refused and handed to the vet on duty."
+  ];
+  var extra = (S.call && S.call.guard) ? S.call.guard : [];
+  el("guard").innerHTML = base.map(function(t){ return '<li><span class="tick">✓</span><span>' + esc(t) + '</span></li>'; }).join("") +
+    extra.map(function(t){ return '<li class="warn"><span class="tick">!</span><span>' + esc(t) + ' (this call)</span></li>'; }).join("");
+  el("limitNote").innerHTML = "<b>The honest limit.</b> The under-800-millisecond answer time in the spec is a design target. It has never been measured on a real phone call: the phone line, the speech recognition and the voice all add time. This page proves the triage and the writing-up, not the phone timing.";
+}
+function createCase(t, text){
+  var id = "NEW-" + (S.nextId++);
+  var species = speciesOf(text);
+  var card = { id:id, pet:"New call " + S.nextId, species:species, urgency:t.urgency || "Unknown",
+    flag:t.flag || "None", clinic:"Owner call", phone:"", stage:(t.escalate ? "AfterHours_Emergency" : (t.urgency === "Referral" ? "Vet_Referral_Pending_Xrays" : "Consult_Scheduled")),
+    value:null, received:new Date(), alertSeconds: t.escalate ? 3 : null,
+    transcript:(S.call ? S.call.lines.slice() : []), xraySent: t.urgency === "Referral" ? new Date() : null, discharge:[] };
+  S.cards.unshift(card);
+  renderBoard();
+  addLine("sys", "Card " + id + " written to the board" + (t.escalate ? " and the ICU desk alerted" : "") + ".");
+  return id;
+}
+function updateCase(id, t, lines){
+  var c = caseById(id); if (!c) return;
+  var rank = {Emergency:3, Referral:2, Routine:1};
+  if ((rank[t.urgency]||0) >= (rank[c.urgency]||0)) c.urgency = t.urgency || c.urgency;
+  if (t.flag && (!c.flag || c.flag === "None")) c.flag = t.flag;
+  if (t.escalate) { c.stage = "AfterHours_Emergency"; if (c.alertSeconds === null) c.alertSeconds = 3; }
+  c.transcript = lines.slice();
+  renderBoard();
+}
+
+/* ---------------- night report ---------------- */
+function renderKpis(){
+  var a = S.analysis, t = a.totals;
+  el("asat").textContent = a.asAt ? "Export runs to " + prettyDate(a.asAt) : "";
+  el("kpis").innerHTML =
+    '<div class="kpi"><div class="k">Calls in the export</div><div class="v">' + fmtInt(a.counts.calls) + '</div><div class="n">' + fmtInt(a.counts.emergencies) + ' emergencies</div></div>' +
+    '<div class="kpi bad"><div class="k">Calls nobody answered</div><div class="v">' + fmtInt(a.counts.missed) + '</div><div class="n">' + fmtInt(a.counts.abandoned) + ' of them hung up · ' + fmtR0(t.missedValue) + '</div></div>' +
+    '<div class="kpi"><div class="k">After-hours emergencies</div><div class="v">' + fmtInt(a.counts.afterHoursEmergencies) + '</div><div class="n">' + fmtR0(t.afterHoursValue) + ' of case value</div></div>' +
+    '<div class="kpi"><div class="k">Referrals waiting on X-rays</div><div class="v">' + fmtInt(a.counts.pending) + '</div><div class="n">' + fmtR0(t.pendingValue) + ' held up</div></div>';
+}
+function renderHours(){
+  var a = S.analysis, max = 1;
+  for (var h=0;h<24;h++) max = Math.max(max, a.byHour[h]);
+  var out = [];
+  for (var i=0;i<24;i++){
+    var n = a.byHour[i] || 0;
+    var night = (i>=19 || i<7);
+    out.push('<div class="h ' + (n ? "missed" : (night ? "night" : "")) + '" style="height:' + Math.max(2, n/max*100) + '%" title="' + i + ":00 — " + n + ' unanswered"></div>');
+  }
+  el("hours").innerHTML = out.join("");
+  el("hourlabels").innerHTML = Array.apply(null, Array(24)).map(function(_,i){ return '<span>' + i + '</span>'; }).join("");
+  var after = a.counts.missedAfterHours;
+  el("hourTriad").innerHTML =
+    '<div class="r"><b>In rands</b>' + fmtR0(S.analysis.totals.missedValue) + ' of case value rang out unanswered; ' + fmtInt(after) + ' of those calls came after hours.</div>' +
+    '<div class="m"><b>Missing</b>The export has no shift roster, so it cannot say whether anyone was meant to be on that line.</div>' +
+    '<div class="a"><b>Monday</b>Cover the ' + (a.byHour[19] >= a.byHour[20] ? "19:00" : "20:00") + "–07:00" + ' window on one line, and check every missed call back the next morning.</div>';
+}
+var VQ = [
+  {q:"Which emergencies came in overnight and how long before a vet was alerted?", keys:["overnight","night","emergency","alert","vet","long"]},
+  {q:"Which referrals are still waiting for X-rays?", keys:["referral","x-ray","xray","waiting","pending"]},
+  {q:"Which referring clinics send the most work and never get a discharge report?", keys:["clinic","referring","discharge","most","work"]},
+  {q:"How many calls rang out or were abandoned?", keys:["rang","abandoned","missed","unanswered","calls","out"]}
+];
+function answerFor(i){
+  var a = S.analysis, t = a.totals;
+  if (i===0) return {
+    h: fmtInt(a.counts.afterHoursEmergencies) + " after-hours emergencies, worth " + fmtR0(t.afterHoursValue) + "; " + fmtInt(t.noAlert) + " have no vet alert recorded at all.",
+    b: "Of those that were alerted, the middle alert time was " + secs(t.medianAlert) + ", and " + fmtInt(t.slowAlert) + " took longer than three minutes.",
+    r: fmtR0(t.afterHoursValue) + " of overnight emergency work",
+    m: "A blank alert time cannot say whether the vet was told and it was not written down, or was never told.",
+    act: "Check every emergency with no alert time against the duty roster, then fix the alert step." };
+  if (i===1) return {
+    h: fmtInt(a.counts.pending) + " referrals are still waiting on X-rays, worth " + fmtR0(t.pendingValue) + ".",
+    b: a.oldestPending ? ("The oldest came in on " + prettyDate(a.oldestPending.received) + " from " + (a.oldestPending.clinic || "an owner") + ".") : "",
+    r: fmtR0(t.pendingValue) + " held up",
+    m: "The export shows the stage, not whether the X-ray was requested or received.",
+    act: "Ring the oldest five referring clinics and ask for the films before the week starts." };
+  if (i===2) {
+    var top = a.clinicRows[0];
+    var never = a.neverDischarged;
+    return {
+      h: top ? top.clinic + " sends the most work at " + fmtInt(top.calls) + " cases." : "",
+      b: never.length ? (never.map(function(c){ return c.clinic + " (" + c.calls + ")"; }).join(", ") + " have sent cases and never received a discharge report in this export.") : "Every referring clinic has received a discharge report.",
+      r: top ? fmtR0(top.value) + " of work from the top clinic" : "",
+      m: "The export records that a report was sent, not whether the clinic read it.",
+      act: "Send the missing discharge reports first thing Monday, before new referral chasing." };
+  }
+  return {
+    h: fmtInt(a.counts.missed) + " calls were not answered, " + fmtInt(a.counts.abandoned) + " of them callers who hung up.",
+    b: fmtR0(t.missedValue) + " of case value rang out; " + fmtInt(a.counts.missedAfterHours) + " of the unanswered calls came after hours.",
+    r: fmtR0(t.missedValue) + " of missed case value",
+    m: "The export does not say whether the caller rang another hospital.",
+    act: "Pull the missed-call list every morning and call each number back." };
+}
+function renderQuestion(i){
+  el("qchips").innerHTML = VQ.map(function(item,k){ return '<button class="qchip" aria-pressed="' + (k===i) + '" data-q="' + k + '">' + esc(item.q) + '</button>'; }).join("");
+  var a = answerFor(i);
+  el("qanswer").innerHTML = '<div class="h">' + esc(a.h) + '</div><div style="font-size:13.6px;color:#374151">' + esc(a.b) + '</div>' +
+    '<div class="triad"><div class="r"><b>In rands</b>' + esc(a.r) + '</div><div class="m"><b>Missing</b>' + esc(a.m) + '</div><div class="a"><b>Monday</b>' + esc(a.act) + '</div></div>';
+}
+function askFree(text){
+  var t = String(text||"").toLowerCase(); if (!t.trim()) return;
+  var best=-1, score=0;
+  VQ.forEach(function(item,i){ var s=0; item.keys.forEach(function(k){ if (t.indexOf(k)>-1) s++; }); if (s>score){ score=s; best=i; } });
+  if (!score){ el("qanswer").innerHTML = '<div class="say"><b>This page cannot answer that one yet.</b><br>It answers from the call and referral export only: overnight emergencies and vet alerts, referrals waiting on X-rays, referring clinics and discharge reports, and missed calls. Ask one of the four questions above.</div>'; return; }
+  S.q = best; renderQuestion(best);
+}
+function renderTables(){
+  var a = S.analysis;
+  el("clinicTable").innerHTML = '<thead><tr><th>Referring clinic</th><th class="num">Cases</th><th class="num">Emergencies</th><th class="num">Waiting X-rays</th><th class="num">Discharge reports</th><th class="num">Value</th></tr></thead><tbody>' +
+    a.clinicRows.map(function(c){
+      return '<tr><td>' + esc(c.clinic) + '</td><td class="num">' + fmtInt(c.calls) + '</td><td class="num">' + fmtInt(c.emergencies) + '</td><td class="num">' + fmtInt(c.pending) + '</td><td class="num">' + (c.discharged ? fmtInt(c.discharged) + ' (' + fmtPct(c.dischargeRate,0) + ')' : '<span class="neg">none</span>') + '</td><td class="num">' + fmtR0(c.value) + '</td></tr>';
+    }).join("") + '</tbody>';
+  el("pendingTable").innerHTML = '<thead><tr><th>Case</th><th>Clinic</th><th>Species</th><th>Urgency</th><th class="num">Value</th><th>Arrived</th></tr></thead><tbody>' +
+    a.pendingList.map(function(c){
+      return '<tr><td>' + esc(c.id) + '</td><td>' + esc(c.clinic || "owner") + '</td><td>' + esc(c.species) + '</td><td>' + esc(c.urgency) + '</td><td class="num">' + fmtR0(c.value) + '</td><td>' + esc(whenText(c.received)) + '</td></tr>';
+    }).join("") + '</tbody>';
+  el("checks").innerHTML = a.checks.filter(function(c){ return !/Pipecat|Twenty|SIP|Twilio/i.test(c.t); }).map(function(c){
+    var sym = c.s === "ok" ? "✓" : (c.s === "bad" ? "!" : "•");
+    return '<li><span class="tick ' + c.s + '">' + sym + '</span><span>' + esc(c.t) + '</span></li>';
+  }).join("");
+}
+
+/* ---------------- wiring ---------------- */
+function setView(v){
+  S.view = v;
+  ["voice","board","report"].forEach(function(k){
+    el("view-" + k).classList.toggle("hidden", k !== v);
+    el("tab-" + k).setAttribute("aria-selected", String(k === v));
+  });
+  if (location.hash !== "#" + v) { try { history.replaceState(null,"","#"+v); } catch(e){} }
+}
+function loadModel(raw, label){
+  var m = buildModel(raw);
+  if (m.errors && m.errors.length){
+    el("uploadState").textContent = m.errors.join(" ");
+    return false;
+  }
+  S.model = m; S.analysis = analyse(m); S.cards = buildCards(); S.source = label || "your export";
+  el("uploadState").textContent = "Loaded " + fmtInt(m.calls.length) + " calls from your file.";
+  el("uploadBox").className = "upload";
+  renderKpis(); renderHours(); renderTables(); renderQuestion(S.q); renderBoard();
+  return true;
+}
+function init(){
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+    t.onclick = function(){ setView(t.getAttribute("data-view")); };
+  });
+  var bars = [];
+  for (var i=0;i<44;i++) bars.push('<i style="height:' + (6 + Math.round(10*Math.abs(Math.sin(i/3)))) + 'px"></i>');
+  el("wave").innerHTML = bars.join("");
+  el("did").innerHTML = '<div class="row"><span class="k">Waiting</span><span class="v">for the caller to speak</span></div><div class="row"><span class="k">Case written</span><span class="v">nothing yet</span></div>';
+  el("callBtn").onclick = function(){ if (S.call) endCall(); else startCall(); };
+  el("callerSend").onclick = function(){ var v = el("callerText").value; el("callerText").value = ""; callerSays(v); };
+  el("callerText").onkeydown = function(e){ if (e.key === "Enter"){ var v = el("callerText").value; el("callerText").value = ""; callerSays(v); } };
+  el("drawerClose").onclick = closeDrawer;
+  el("resetBoard").onclick = function(){ S.cards = buildCards(); S.nextId = 1; closeDrawer(); renderBoard(); };
+  el("qchips").onclick = function(e){ var b = e.target.closest("[data-q]"); if (!b) return; S.q = Number(b.getAttribute("data-q")); renderQuestion(S.q); };
+  el("askBtn").onclick = function(){ askFree(el("askInput").value); };
+  el("askInput").onkeydown = function(e){ if (e.key === "Enter") askFree(el("askInput").value); };
+  el("in-calls").onchange = function(e){
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(){ loadModel({calls:String(r.result)}, f.name); };
+    r.readAsText(f);
   };
-  reader.onerror = function(){ setFieldState("calls", "err", "Could not read the file"); };
-  reader.readAsText(file);
+  el("useSample").onclick = function(){
+    S.model = buildModel(SAMPLE); S.analysis = analyse(S.model); S.cards = buildCards(); S.source = "sample";
+    el("uploadState").textContent = "Not loaded — using the sample";
+    renderKpis(); renderHours(); renderTables(); renderQuestion(S.q); renderBoard();
+  };
+
+  S.model = buildModel(SAMPLE);
+  S.analysis = analyse(S.model);
+  S.cards = buildCards();
+  renderKpis(); renderHours(); renderTables(); renderQuestion(0); renderBoard(); renderGuard();
+  el("transcript").innerHTML = '<div class="tline sys">No call in progress. Test a call, or type what a caller would say.</div>';
+  var h = (location.hash||"").replace("#","");
+  setView(h === "board" || h === "report" ? h : "voice");
 }
-function useSample(){
-  STATE.model = buildModel(SAMPLE); STATE.question = 0; STATE.sourceLabel = "sample";
-  el("dataBadgeText").textContent = "Demo workspace · fictional data";
-  el("dataBadge").style.background = "#fbbf24"; el("dataBadge").style.color = "#3b2a00";
-  el("sourceNote").textContent = "Showing the built-in sample: one CSV export, 90 days, 240 calls, fictional.";
-  el("in-calls").value = ""; setFieldState("calls", "", "Not loaded — using sample");
-  recompute();
-}
-function renderTriage(){
-  var text = el("in-msg").value || "", r = triageCall(text);
-  function box(k, v, n, hand){ return '<div class="t' + (hand?' hand':'') + '"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div>' + (n?'<div class="n">' + esc(n) + '</div>':'') + '</div>'; }
-  var html = "";
-  html += box("Urgency", r.urgency || "Hand to a vet", r.urgency ? r.why.join(", ") : "no red flag and no booking word matched", !r.urgency);
-  html += box("Red flag", r.flag || "None recorded", r.flag ? "written to the call record" : "nothing to record");
-  html += box("ICU desk alert", r.escalate ? "Sent at once" : "Not an emergency", r.escalate ? "the call is flagged the moment it is tagged" : "escalation is only for emergencies", !r.escalate);
-  html += box("Medical advice", r.advice ? "Refused, vet comes on" : "Not asked for", r.advice ? "the agent never gives a dose or a diagnosis" : "the caller did not ask for one");
-  el("triageOut").innerHTML = html;
-  el("triageNote").innerHTML = '<span class="lbl">The safety rule, in plain words</span>The voice agent tags urgency and takes details. It never diagnoses, never names a medicine and never gives a dose, even when the caller asks directly: those calls go straight to a vet. ' + (r.advice ? 'This caller asked for medical advice, so the agent would hand over rather than answer.' : 'This caller did not ask for medical advice.');
-}
-(function boot(){
-  var chips = el("chips");
-  QUESTIONS.forEach(function(q,i){
-    var b = document.createElement("button");
-    b.className = "chip"; b.type = "button"; b.textContent = q.q;
-    b.setAttribute("aria-pressed", i===0 ? "true":"false");
-    b.addEventListener("click", function(){ STATE.question = i; renderQuestion(i); });
-    chips.appendChild(b);
-  });
-  el("btnUpload").addEventListener("click", function(){
-    var card = el("uploadCard"); card.classList.toggle("hidden");
-    if (!card.classList.contains("hidden")) card.scrollIntoView({behavior:"smooth", block:"start"});
-  });
-  el("btnSample").addEventListener("click", useSample);
-  el("in-calls").addEventListener("change", loadFile);
-  el("btnTriage").addEventListener("click", renderTriage);
-  STATE.model = buildModel(SAMPLE); recompute(); renderTriage();
-})();
+document.addEventListener("DOMContentLoaded", init);
 
 </script>
 </body>
