@@ -322,7 +322,9 @@ var SPEC = {
                ["clinic",["referringclinic","clinic","referringvet"]],
                ["wait",["waitseconds","waittime","ringseconds"]],
                ["alert",["vetalertedat","vetalerted","alertedat"]],
-               ["abandoned",["abandoned","abandonedflag"]]]
+               ["abandoned",["abandoned","abandonedflag"]],
+               ["phone",["ownerphone","phone","callerphone","contactnumber"]],
+               ["pet",["petname","patientname","pet"]]]
   }
 };
 function checkColumns(table, spec){
@@ -353,7 +355,9 @@ function buildModel(raw){
              clinic: pick(r,SPEC.calls.optional[4][1]).trim() || "",
              wait: num(pick(r,SPEC.calls.optional[5][1])),
              alert: parseStamp(pick(r,SPEC.calls.optional[6][1])),
-             abandoned: /^(true|yes|1|y)$/i.test(String(pick(r,SPEC.calls.optional[7][1])).trim()) };
+             abandoned: /^(true|yes|1|y)$/i.test(String(pick(r,SPEC.calls.optional[7][1])).trim()),
+             ownerPhone: pick(r,SPEC.calls.optional[8][1]).trim() || "—",
+             petName: pick(r,SPEC.calls.optional[9][1]).trim() || "" };
   });
   return {calls: rows, errors: [], counts:{rows: rows.length}};
 }
@@ -615,7 +619,7 @@ function renderBoard(){
     var list=calls.filter(function(c){ return c.stage===s[0]; }).slice(0,12);
     return '<div class="col"><h3>'+esc(s[1])+'<span class="count">'+fmtInt(calls.filter(function(c){return c.stage===s[0];}).length)+'</span></h3>'+
       list.map(function(c){
-        return '<div class="kcard" data-id="'+esc(c.id)+'"><div class="name">'+esc(c.petName||("Case "+c.id))+'</div>'+
+        return '<div class="kcard" data-id="'+esc(c.id)+'"><div class="name">'+esc(c.petName && c.petName!==c.id ? c.petName : ("Case "+c.id))+'</div>'+
           '<div class="meta">'+esc(c.species||"—")+' · '+esc(c.clinic||"No clinic")+'</div>'+
           '<div class="row2">'+urgencyTag(c.urgency)+(c.flag&&c.flag!=="None"?'<span class="tag amber">'+esc(c.flag)+'</span>':'')+
           '<span class="tag '+(/xray/i.test(c.stage)?'amber':'green')+'">'+(/xray/i.test(c.stage)?"X-rays out":"—")+'</span></div></div>';
@@ -629,14 +633,14 @@ function openCase(id){
   var c=STATE.model.calls.filter(function(x){ return x.id===id; })[0];
   if(!c) return;
   var lag=c.alertSeconds===null?"no alert recorded":(c.alertSeconds<90?Math.round(c.alertSeconds)+" seconds":(c.alertSeconds/60).toFixed(1)+" minutes");
-  el("drawerBody").innerHTML='<h2>'+esc(c.petName||("Case "+c.id))+'</h2><div class="meta" style="color:var(--muted);font-size:13px">'+esc(c.id)+' · '+esc(String(c.stage).replace(/_/g," "))+'</div>'+
+  el("drawerBody").innerHTML='<h2>'+esc(c.petName && c.petName!==c.id ? c.petName : ("Case "+c.id))+'</h2><div class="meta" style="color:var(--muted);font-size:13px">'+esc(c.id)+' · '+esc(String(c.stage).replace(/_/g," "))+'</div>'+
     '<div style="margin-top:14px">'+
     kv("Received",c.received?prettyStamp(c.received):"—")+
     kv("Species",c.species||"—")+
     kv("Urgency",c.urgency)+
     kv("Red flag",c.flag||"None")+
     kv("Referring clinic",c.clinic||"None on record")+
-    kv("Owner phone",c.ownerPhone||c.owner_phone||"—")+
+    kv("Owner phone",c.ownerPhone||"—")+
     kv("Vet alerted",c.alert?prettyStamp(c.alert)+" ("+lag+" after the call)":lag)+
     kv("Case value",fmtR0(c.value))+
     kv("Booking status",c.stage.replace(/_/g," "))+
@@ -651,7 +655,7 @@ function kv(k,v){ return '<div class="kv"><div class="k">'+esc(k)+'</div><div cl
 function renderCases(){
   var calls=STATE.model.calls.slice().sort(function(a,b){ return (b.received||0)-(a.received||0); }).slice(0,60);
   el("tblCases").innerHTML='<thead><tr><th>Case</th><th>Received</th><th>Species</th><th>Urgency</th><th>Red flag</th><th>Clinic</th><th>Value</th><th>Stage</th></tr></thead><tbody>'+
-    calls.map(function(c){ return '<tr class="kcard-row" data-id="'+esc(c.id)+'" style="cursor:pointer"><td>'+esc(c.petName||c.id)+'</td><td>'+(c.received?prettyStamp(c.received):"—")+'</td><td>'+esc(c.species||"—")+'</td><td>'+esc(c.urgency)+'</td><td>'+esc(c.flag||"None")+'</td><td>'+esc(c.clinic||"—")+'</td><td>'+fmtR0(c.value)+'</td><td>'+esc(String(c.stage).replace(/_/g," "))+'</td></tr>'; }).join("")+'</tbody>';
+    calls.map(function(c){ return '<tr class="kcard-row" data-id="'+esc(c.id)+'" style="cursor:pointer"><td>'+esc(c.petName && c.petName!==c.id ? c.petName : c.id)+'</td><td>'+(c.received?prettyStamp(c.received):"—")+'</td><td>'+esc(c.species||"—")+'</td><td>'+esc(c.urgency)+'</td><td>'+esc(c.flag||"None")+'</td><td>'+esc(c.clinic||"—")+'</td><td>'+fmtR0(c.value)+'</td><td>'+esc(String(c.stage).replace(/_/g," "))+'</td></tr>'; }).join("")+'</tbody>';
   Array.prototype.forEach.call(el("tblCases").querySelectorAll("tr[data-id]"), function(tr){
     tr.addEventListener("click", function(){ openCase(tr.getAttribute("data-id")); });
   });
