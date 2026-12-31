@@ -241,6 +241,13 @@ ul.plain li b{color:var(--ink);font-weight:650}
 }
 
 </style>
+<style>
+.brand .nm{display:block}
+.brand .sb{display:block}
+.strip{gap:7px}
+.strip span{white-space:nowrap}
+ul.plain li span{flex:1}
+</style>
 </head>
 <body>
 <div class="app">
@@ -545,6 +552,7 @@ function dayText(d){
   if (!d) return "—";
   return d.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()];
 }
+function dayYear(d){ if (!d) return "—"; return dayText(d) + " " + d.getUTCFullYear(); }
 function whenText(d){ return d ? dayText(d) + ", " + timeText(d) : "—"; }
 function stageText(s){ return String(s || "").replace(/_/g," "); }
 function phoneText(p){ return p ? String(p).replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3") : "no number on the call"; }
@@ -603,7 +611,7 @@ function homeScreen(){
       '<div class="foot">' + fmtInt(c.noAlert) + ' after-hours emergencies have no alert time at all. Either nobody was alerted, or nobody wrote it down. Both need a person tonight.</div>' +
       '<button class="btn primary block" style="margin-top:13px" data-go="#calls/noalert">Call these ' + fmtInt(c.noAlert) + ' first</button></div>' +
 
-    '<div class="strip"><span><b>' + fmtInt(c.nightEmergencies) + '</b> after-hours emergencies</span><span class="dotsep"></span><span>middle alert <b>' + (t.medianAlert === null ? "—" : secsText(t.medianAlert)) + '</b></span><span class="dotsep"></span><span><b>' + fmtInt(c.slowAlerts) + '</b> alerts over 3 min</span></div>' +
+    '<div class="strip"><span><b>' + fmtInt(c.nightEmergencies) + '</b> after-hours emergencies</span><span>· middle alert <b>' + (t.medianAlert === null ? "—" : secsText(t.medianAlert)) + '</b></span><span>· <b>' + fmtInt(c.slowAlerts) + '</b> alerts over 3 min</span></div>' +
 
     '<div class="tiles">' +
       '<div class="card tile"><div class="k">Never answered</div><b style="color:var(--red)">' + fmtInt(c.missed) + '</b><em>' + R0(t.missedValue) + ' of case value</em></div>' +
@@ -686,9 +694,9 @@ function caseScreen(id){
       '<button class="btn ghost" id="draftBtn">' + (S.draftFor === id ? "Hide the message" : "Draft a message") + '</button>' +
     '</div>' + draft +
     '<div class="sec"><div class="sec-h"><h2>What this means</h2></div><ul class="plain">' +
-      '<li><b>Case value</b> is the estimate on the call, not an invoice.</li>' +
-      '<li><b>Alert time</b> is the alert stamp minus the call time. A blank stamp counts as no alert, never as a fast one.</li>' +
-      '<li><b>After hours</b> is a clock rule on the call time, 19:00 to 07:00. It is not a shift roster.</li>' +
+      '<li><span><b>Case value</b> is the estimate on the call, not an invoice.</span></li>' +
+      '<li><span><b>Alert time</b> is the alert stamp minus the call time. A blank stamp counts as no alert, never as a fast one.</span></li>' +
+      '<li><span><b>After hours</b> is a clock rule on the call time, 19:00 to 07:00. It is not a shift roster.</span></li>' +
     '</ul></div>';
 }
 
@@ -846,7 +854,7 @@ function boardScreen(){
     if (!g.list.length) return;
     html += '<div class="sec"><div class="sec-h"><h2>' + esc(g.title) + ' · ' + fmtInt(g.list.length) + '</h2>' +
       '<span class="link" data-go="#calls/' + g.key + '">Open</span></div>' +
-      '<div class="strip" style="margin-top:0;margin-bottom:10px"><span><b>' + R0(sumValue(g.list)) + '</b> of case value</span><span class="dotsep"></span><span>oldest <b>' + esc(whenText(g.list[0].received)) + '</b></span></div>' +
+      '<div class="strip" style="margin-top:0;margin-bottom:10px"><span><b>' + R0(sumValue(g.list)) + '</b> of case value</span><span>· oldest <b>' + esc(whenText(g.list[0].received)) + '</b></span></div>' +
       g.list.slice(0,3).map(callRow).join("") + '</div>';
   });
   return html;
@@ -874,12 +882,12 @@ function dataScreen(){
       '</div></div></div>' +
     '<div class="sec"><div class="sec-h"><h2>What is in it</h2></div><div class="card" style="padding:15px"><div class="kv">' +
       '<span class="k">Calls</span><span class="v">' + fmtInt(c.calls) + '</span>' +
-      '<span class="k">From</span><span class="v">' + esc(dayText(a.first)) + '</span>' +
-      '<span class="k">To</span><span class="v">' + esc(whenText(a.asAt)) + '</span>' +
+      '<span class="k">From</span><span class="v">' + esc(dayYear(a.first)) + '</span>' +
+      '<span class="k">To</span><span class="v">' + esc(dayYear(a.asAt)) + '</span>' +
       '<span class="k">Emergencies</span><span class="v">' + fmtInt(c.emergencies) + '</span>' +
       '<span class="k">After hours</span><span class="v">' + fmtInt(c.nightEmergencies) + '</span>' +
       '<span class="k">Clinics</span><span class="v">' + fmtInt(c.clinics) + '</span>' +
-      '<span class="k">Case value</span><span class="v">' + R0(a.totals.emergencyValue) + '</span>' +
+      '<span class="k">Emergency value</span><span class="v">' + R0(a.totals.emergencyValue) + '</span>' +
     '</div></div></div></div><div class="data-col">' +
     '<div class="sec" style="margin-top:0"><div class="sec-h"><h2>How the figures are read</h2></div><ul class="plain">' +
       checks.map(function(k){ return '<li>' + (k[0] === "flag" ? svgWarn() : "") + '<span>' + esc(k[1]) + '</span></li>'; }).join("") +
